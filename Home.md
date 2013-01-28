@@ -1,7 +1,8 @@
 # Organisation des dépôts
 
 ## clementine-framework
-arborescence de base d'un projet Clementine. Doit intégrer la dernière version de l'installeur
+arborescence de base d'un projet Clementine.
+Doit intégrer la dernière version de l'installeur.
 
 ## clementine-framework-devtools
 outils de packaging des modules
