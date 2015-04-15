@@ -31,7 +31,7 @@ public function indexAction($request, $params = null)
 * hooks basiques
 
 ```
-before_request
+before_request : généralement utilisé pour mettre en place de l'url rewriting
 before_first_getController
 before_controller_action
 before_block_rendering
