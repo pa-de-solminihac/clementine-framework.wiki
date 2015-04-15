@@ -1,5 +1,3 @@
-# Clementine Framework : module CORE
-
 ## Clementine : MVC et héritage
 
 * ```$this->getModel()``` et ```$this->getHelper()```
