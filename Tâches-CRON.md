@@ -1,4 +1,4 @@
-Clementine Framework : module CRON
+[CRON module](https://github.com/pa-de-solminihac/clementine-framework-module-cron/)
 ===
 
 * Logs each call of cron/action into database, with start and end date
