@@ -1,4 +1,6 @@
-## Clementine : MVC et héritage
+# Fonctionnement
+
+## MVC et héritage
 
 * ```$this->getModel()``` et ```$this->getHelper()```
 
