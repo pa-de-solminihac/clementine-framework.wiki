@@ -9,6 +9,6 @@ Explique comment utiliser le framework.
 Explique comment développer le framework voire gérer son propre fork et héberger son propre dépôt.
 
 TODO:
-- présenter l'installeur
+- présenter l'installeur et les mises à jour scriptées (migrations)
 - présenter le module design
 - générer la documentation technique
