@@ -1,4 +1,4 @@
-# Documentation
+# Documentation utilisateur
 
 ## Utilisation du framework
 
