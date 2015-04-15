@@ -1,9 +1,8 @@
-Documentation utilisateur
+## Documentation utilisateur
 
-Documentation technique (à venir)
-
-Documentation développeur
+## Documentation développeur
 
 TODO:
 - présenter l'installeur
 - présenter le module design
+- générer la documentation technique
