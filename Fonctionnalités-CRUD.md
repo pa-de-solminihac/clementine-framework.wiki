@@ -2,7 +2,8 @@
 
 ## Présentation
 
-Ce module fournit des formulaires (et quelques fonctionnalités supplémentaires) permettant d'interagir avec la base de données. 
+Le [module CRUD](https://github.com/pa-de-solminihac/clementine-framework-module-crud) (**C**reate-**R**ead-**U**pdate-**D**elete) fournit des formulaires (et quelques fonctionnalités supplémentaires) permettant d'interagir avec la base de données.
+
 Il est capable de gérer les liens entre les tables, les clés primaires ou étrangères, 
 et permet de nombreuses adaptations par le biais des surcharges. Il n'utilise pas de code généré. 
 Il s'adapte automatiquement lorsque la base de données évolue.
