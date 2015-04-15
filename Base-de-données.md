@@ -1,13 +1,13 @@
-Le [module db](https://github.com/pa-de-solminihac/clementine-framework-module-db) sert à l'abstraction de base de données.
+# [DB module](https://github.com/pa-de-solminihac/clementine-framework-module-db)
 
-Il fournit principalement des wrappers :
-- fonctions mysqli_* 
+Ce module sert à l'abstraction de base de données. Il fournit principalement des wrappers :
+- fonctions `mysqli_*` 
 
 Il fournit aussi quelques fonctions utilitaires :
-- foreign_keys : renvoie les clés étrangères d'une table
-- distinct_values : renvoie toutes les valeurs distinctes d'un champ
-- enum_values : renvoie les valeurs possibles d'un champ enum
-- tag / untag : tag / untag toutes les prochaines requetes qui seront exécutées (pour faciliter le debug)
+- `foreign_keys` : renvoie les clés étrangères d'une table
+- `distinct_values` : renvoie toutes les valeurs distinctes d'un champ
+- `enum_values` : renvoie les valeurs possibles d'un champ enum
+- `tag` / `untag` : tag / untag toutes les prochaines requêtes qui seront exécutées (pour faciliter le debug)
 
 Configuration
 -------------
