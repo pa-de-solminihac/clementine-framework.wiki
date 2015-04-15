@@ -4,7 +4,7 @@
 
 [[Principes de fonctionnement|Fonctionnement du coeur]]
 
-[[Utilisation de la base de données|Base de données]]
+[[Base de données|Base de données]]
 
 [[Fonctionnalités CRUD|Fonctionnalités CRUD]]
 
