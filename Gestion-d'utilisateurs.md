@@ -2,6 +2,11 @@
 
 Ce module permet de gérer des utilisateurs, groupes, et privilèges.
 
+## DOCUMENTATION OBSOLÈTE
+
+Depuis la migration du module vers CRUD, cette documentation doit être mise à jour.
+
+
 ## Options
 
 ```ini
@@ -13,8 +18,6 @@ simulate_users=0
 ```
 
 ## Comment l'étendre ?
-
-**DOCUMENTATION OBSOLÈTE depuis la migration du module vers CRUD**
 
 Le formulaire de creation poste sur l'url ```users/validuser```, qui appelle ```create_or_update_user()```
 
