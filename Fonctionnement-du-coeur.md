@@ -99,4 +99,4 @@ _Valeurs :_ `/path/to/writable/file.log`
 
 Exemple d'utilisation avec les requêtes SQL
 
-Le [module db](https://github.com/pa-de-solminihac/clementine-framework-module-db) permet de logguer toutes les requêtes SQL et propose quelques facilités pour les suivre. Voir la section [[Base de données|Base-de-donn%C3%A9es#tags-et-debug]]
+Le [module db](https://github.com/pa-de-solminihac/clementine-framework-module-db) permet de logguer toutes les requêtes SQL et propose quelques facilités pour les suivre. Voir la section [[Base de données#tags-et-debug|Base-de-donn%C3%A9es]]
