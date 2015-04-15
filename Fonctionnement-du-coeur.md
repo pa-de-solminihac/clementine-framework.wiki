@@ -1,4 +1,4 @@
-## MVC et héritage
+# Fonctionnement MVC
 
 * ```$this->getModel()``` et ```$this->getHelper()```
 
@@ -12,11 +12,15 @@ recoit dans ```$request``` l'objet ```ClementineRequest```
 
 Dans les fichiers ```config.ini```, qui se surchargent en suivant l'ordre défini par le poids des modules, et détaillé dans la section ** Modules chargés (et poids)** du tableau de debug.
 
-## L'héritage dans Clémentine
+# L'héritage dans Clémentine
 
-* le principe des overrides : calques à la Photoshop
+## le principe des overrides
 
-* surcharger proprement (pour que les modules restent découplés)
+calques à la Photoshop
+
+## surcharger proprement
+
+pour que les modules restent découplés
 
 ```php
 public function indexAction($request, $params = null)
@@ -28,41 +32,39 @@ public function indexAction($request, $params = null)
 }
 ```
 
-* hooks basiques
-
-```
-before_request : généralement utilisé pour mettre en place de l'url rewriting
-before_first_getController
-before_controller_action
-before_block_rendering
-```
-
-* spécificité pour les blocks 
+## spécificité pour les blocks 
 
 ```php
 $this->getParentBlock();
 ```
 
-L'adoption
----
+## hooks basiques
+
+- before_request : généralement utilisé pour mettre en place de l'url rewriting
+- before_first_getController
+- before_controller_action
+- before_block_rendering
+
+## l'adoption
+
 Héritage de modules entiers par le fichier ```config.ini```
 
-ClementineRequest
----
+
+# ClementineRequest
+
 ```php
 $this->getRequest()
 $request->get('int', 'id_user'); // get, post, cookie, session, request...
 $request->map_url() // et $request->canonical_url()
 ```
 
-Fonctionnalités pour le debug
----
+# Fonctionnalités pour le debug
 
-### Rapports d'erreur
+## Rapports d'erreur
 
 Lorsqu'une erreur PHP (notice, warning, fatal, ...) est détectée par le framework, celui-ci génère un rapport d'erreur contenant des informations sur l'erreur elle-même, un aperçu du code qui l'a causée, et des informations sur la requête, la configuration du serveur et du client, une backtrace.
 
-### Options de debug
+## Options de debug
 
 Les principales options de debug sont les suivantes, on les active dans la section `[clementine_debug]` du `config.ini` :
 
@@ -93,6 +95,8 @@ _Valeurs :_ `[0,1]`
 **error_log** : chemin vers le fichier de log.
 _Valeurs :_ `/path/to/writable/file.log`
 
-### Suivi des logs, exemple avec les requêtes SQL
+## Suivi des logs
+
+Exemple d'utilisation avec les requêtes SQL
 
 Le [module db](https://github.com/pa-de-solminihac/clementine-framework-module-db) permet de logguer toutes les requêtes SQL et propose quelques facilités pour les suivre. Voir la page [Base de données](https://github.com/pa-de-solminihac/clementine-framework/wiki/Base-de-donn%C3%A9es)
