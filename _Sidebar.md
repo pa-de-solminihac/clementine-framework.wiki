@@ -1,4 +1,4 @@
-# Documentation utilisateur
+# Documentation
 
 ## Utilisation
 
