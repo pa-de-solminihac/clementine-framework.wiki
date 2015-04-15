@@ -4,7 +4,7 @@ Ce module permet de gérer des utilisateurs, groupes, et privilèges.
 
 ## DOCUMENTATION OBSOLÈTE
 
-Depuis la migration du module vers CRUD, cette documentation doit être mise à jour.
+Depuis la migration du module `users` vers `crud`, cette documentation doit être mise à jour.
 
 
 ## Options
