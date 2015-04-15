@@ -95,7 +95,14 @@ _Valeurs :_ `[0,1]`
 **error_log** : chemin vers le fichier de log.
 _Valeurs :_ `/path/to/writable/file.log`
 
-## Suivi des logs
+## Logs et suivi
+
+Utiliser `Clementine::log()` à la place de l'habituel `error_log()` pour logguer n'importe quel objet, avec éventuellement une sortie colorée.
+
+On peut suivre le fichier de log avec un traditionnel
+```bash
+tail -F /path/to/writable/file.log
+```
 
 Exemple d'utilisation avec les requêtes SQL
 
