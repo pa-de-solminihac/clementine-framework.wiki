@@ -8,9 +8,9 @@
 
 [[Fonctionnalités CRUD|Fonctionnalités CRUD]]
 
-[[Envoi de mails|Envoi de mails]]
-
 [[Gestion d'utilisateurs|Gestion d'utilisateurs]]
+
+[[Envoi de mails|Envoi de mails]]
 
 [[Tâches CRON|Tâches CRON]]
 
