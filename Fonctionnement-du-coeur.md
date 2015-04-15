@@ -80,4 +80,4 @@ _Valeurs :_ `/path/to/writable/file.log`
 
 ### Suivi des logs, exemple avec les requêtes SQL
 
-Le module [db](https://github.com/pa-de-solminihac/clementine-framework-module-db) permet de logguer toutes les requêtes SQL et propose quelques facilités pour les suivre...
+Le [module db](https://github.com/pa-de-solminihac/clementine-framework-module-db) permet de logguer toutes les requêtes SQL et propose quelques facilités pour les suivre. Voir la page [Base de données](https://github.com/pa-de-solminihac/clementine-framework/wiki/Base-de-donn%C3%A9es)
