@@ -30,10 +30,10 @@ public function indexAction($request, $params = null)
 
 * hooks basiques
 
-before_request
-before_first_getController
-before_controller_action
-before_block_rendering
+- before_request
+- before_first_getController
+- before_controller_action
+- before_block_rendering
 
 * spécificité pour les blocks 
 
