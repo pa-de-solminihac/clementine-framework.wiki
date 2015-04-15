@@ -16,11 +16,24 @@ Dans les fichiers ```config.ini```, qui se surchargent en suivant l'ordre défin
 
 * le principe des overrides : calques à la Photoshop
 
-* modules découplés => 
+* surcharger proprement (pour que les modules restent découplés)
 
 ```php
-parent::indexAction($request, $params = null);
+public function indexAction($request, $params = null)
+{
+    // du code custom avant...
+    $ret = parent::indexAction($request, $params);
+    // ... ou du code custom après
+    return $ret;
+}
 ```
+
+* hooks basiques
+
+before_request
+before_first_getController
+before_controller_action
+before_block_rendering
 
 * spécificité pour les blocks 
 
