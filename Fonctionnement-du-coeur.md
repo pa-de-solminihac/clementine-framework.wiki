@@ -4,12 +4,14 @@ Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93vie
 
 Par défaut, toutes les URL sont capturées (grâce au fichier `.htaccess`) et passées à la fonction `Clementine::run()`
 
-## Initilialisation du framework : la fonction `Clementine::run()`
+## Initilialisation du framework
 
 La fonction `Clementine::run()` va charger le framework et router les URL au sein de l'application.
 
 Les URL sont découpées selon le schéma suivant : 
-http://www.monsite.com/`{$controleur}`/`{$action}`
+```
+http://www.monsite.com/`{{$controleur}}`/`{$action}`
+```
 
 À partir ce découpage, le framework va lancer le **contrôleur** de l'application de la manière suivante : 
 ```php
