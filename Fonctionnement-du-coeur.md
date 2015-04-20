@@ -9,9 +9,8 @@ Par défaut, toutes les URL sont capturées (grâce au fichier `.htaccess`) et p
 La fonction `Clementine::run()` va charger le framework et router les URL au sein de l'application.
 
 Les URL sont découpées selon le schéma suivant : 
-```
-http://www.monsite.com/`**$controleur**`/`{$action}`
-```
+
+`http://www.monsite.com/`**$controleur**`/`**$action**
 
 À partir ce découpage, le framework va lancer le **contrôleur** de l'application de la manière suivante : 
 ```php
