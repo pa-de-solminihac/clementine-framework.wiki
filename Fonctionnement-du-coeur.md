@@ -123,10 +123,38 @@ class {$module}{$Helper}Helper extends {$module}{$Helper}Helper_Parent
 ```
 
 
-## Fichiers de configuration
+### Fichiers de configuration
 
-Dans les fichiers ```config.ini```, qui se surchargent en suivant l'ordre défini par le poids des modules, et détaillé dans la section ** Modules chargés (et poids)** du tableau de debug.
+Les modules du site peuvent être configurés au moyen des fichiers `etc/config.ini`.
 
+Il s'agit de fichiers définissant des `[sections]` contenant des couples `clef=valeur`
+
+On peut accéder à la configuration ainsi définie en appelant : 
+```php
+$config = $this->getModuleConfig('nom_du_module');
+```
+
+#### Exemple 
+
+Prenons le fichier `config.ini` suivant : 
+
+```ini
+[module_users]
+send_account_confirmation=0 ; envoyer des emails de confirmation de creation de compte
+```
+
+On peut accéder à la configuration ainsi définie en appelant : 
+```php
+$config = $this->getModuleConfig('users');
+
+/*
+$config = array(
+    'module_users' => array(
+        'send_account_confirmation' => 0
+    )
+);
+*/
+```
 
 
 
