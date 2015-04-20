@@ -21,6 +21,17 @@ $controller = new {$controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
+Les contrôleurs : 
+- se trouvent dans les dossiers `ctrl` des modules du site
+- sont nommées selon la convention suivante : 
+`ctrl/`_$module_**$Controleur**`Controller.php`
+- définissent une classe selon la convention suivante : 
+```php
+class $module$ControleurController extends $module$ControleurController_Parent
+{
+}
+```
+
 ### Transmission des données à la **Vue**
 
 Après avoir exécuté le contrôleur de l'application, le framework va automatiquement _inclure_ la **vue** correspondante : 
