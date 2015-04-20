@@ -4,6 +4,8 @@
 
 [[Principes de fonctionnement|Fonctionnement du coeur]]
 
+[[Debug et gestion d'erreurs|Debug et gestion d'erreurs]]
+
 [[Base de données|Base de données]]
 
 [[Fonctionnalités CRUD|Fonctionnalités CRUD]]
