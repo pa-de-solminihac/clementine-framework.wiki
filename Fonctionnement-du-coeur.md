@@ -1,33 +1,40 @@
-# Fonctionnement MVC
+# Principe de fonctionnement MVC
 
-## Clementine::run();
+Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller).
 
-Par défaut, toutes les URL sont capturées par le fichier `.htaccess` et gérées par Clémentine.
+Par défaut, toutes les URL sont capturées (grâce au fichier `.htaccess`) et passées à la fonction `Clementine::run()`
 
-Elles sont découpées ainsi : http://www.monsite.com/{$controleur}/{$action}
+## Initilialisation du framework : la fonction `Clementine::run()`
 
-Clémentine va alors passer la main à votre code de la manière suivante : 
+La fonction `Clementine::run()` va charger le framework et router les URL au sein de l'application.
+
+Les URL sont découpées selon le schéma suivant : 
+http://www.monsite.com/`{$controleur}`/`{$action}`
+
+À partir ce découpage, le framework va lancer le **contrôleur** de l'application de la manière suivante : 
 ```php
 $controller = new {$controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
-Lorsque le framework reprend la main, il va automatiquement inclure la vue correspondante : 
+Puis le framework va automatiquement _inclure_ la **vue** correspondante : 
 ```php
 $this->getBlock("$controleur/$action");
 ```
 
-Votre contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans un tableau `$this->data`. Ces **données** seront visibles dans la vue sous le nom `$data`.
+Le contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans son tableau `$this->data`. Ce tableau sera visible dans la vue sous le nom `$data`.
 
-## Fonctions usuelles
+Pour manipuler des objets métier, le contrôleur pourra faire appel à des **modèles** grâce à : 
+```php
+$usersModel = $this->getModel('users');
+$usersModel->needPrivilege('can_do_something');
+```
 
-* ```$this->getModel()``` et ```$this->getHelper()```
-
-* ```$this->getController()``` et utilité de ```$this->data```
-
-* ```$this->getBlock()``` ou ```$this->getBlockHtml()```
-recoit dans ```$data``` le tableau ```$this->data``` peuplé par le controleur
-recoit dans ```$request``` l'objet ```ClementineRequest```
+Sur le même modèle, on pourra utiliser des fonctions issues de **helpers** (ensembles de fonctions réunies par thème) : 
+```php
+$errorsHelper = $this->getHelper('errors');
+$errorsHelper->register_err(...);
+```
 
 ## La configuration
 
