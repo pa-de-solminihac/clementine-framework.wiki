@@ -40,7 +40,7 @@ class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_
 #### Exemple
 Le controleur correspondant à l'URL http://www.monsite.com : 
 - se trouve dans le fichier `app/local/site/ctrl/siteIndexController.php`
-- définit la classe siteIndexController ainsi : 
+- définit la classe **s**ite**I**ndex**C**ontroller ainsi : 
 ```php
 class siteIndexController extends siteIndexController_Parent
 {
