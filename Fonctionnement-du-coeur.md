@@ -24,10 +24,10 @@ $controller->{$action}Action(...);
 Les contrôleurs : 
 - se trouvent dans les dossiers `ctrl` des modules du site
 - sont nommées selon la convention suivante : 
-`ctrl/`_$module_**$Controleur**`Controller.php`
+`ctrl/`_{$module}_**{$Controleur}**`Controller.php`
 - définissent une classe selon la convention suivante : 
 ```php
-class $module$ControleurController extends $module$ControleurController_Parent
+class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
 {
 }
 ```
