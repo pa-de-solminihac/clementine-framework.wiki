@@ -8,9 +8,16 @@ Elles sont découpées ainsi : http://www.monsite.com/{$controleur}/{$action}
 
 Clémentine va alors passer la main à votre code de la manière suivante : 
 ```php
-$controller = new {$controleur}Controller();
-$controller->{$action}Action();
+$controller = new {$controleur}Controller(...);
+$controller->{$action}Action(...);
 ```
+
+Lorsque le framework reprend la main, il va automatiquement inclure la vue correspondante : 
+```php
+$this->getBlock("$controleur/$action");
+```
+
+Votre contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans un tableau `$this->data`. Ces **données** seront visibles dans la vue sous le nom `$data`.
 
 ## Fonctions usuelles
 
