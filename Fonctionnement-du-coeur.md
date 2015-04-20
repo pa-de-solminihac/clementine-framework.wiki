@@ -31,7 +31,8 @@ Le contrôleur pourra mettre à disposition de la vue des **données** en les st
 
 ### Modèles
 
-Pour manipuler des objets métier, le contrôleur pourra faire appel à des **modèles** grâce à : 
+Les **modèles** servent à manipuler des objets métier.
+Généralement, le contrôleur y fait appel de la manière suivante : 
 ```php
 $usersModel = $this->getModel('users');
 $usersModel->needPrivilege('can_do_something');
