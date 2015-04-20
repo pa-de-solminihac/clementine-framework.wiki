@@ -4,7 +4,7 @@
 
 Par défaut, toutes les URL sont capturées par le fichier `.htaccess` et gérées par Clémentine.
 
-Elles sont découpées ainsi : http://www.monsite.com/{controleur}/{action}
+Elles sont découpées ainsi : http://www.monsite.com/{$controleur}/{$action}
 
 Clémentine va alors passer la main à votre code de la manière suivante : 
 ```php
