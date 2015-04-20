@@ -81,6 +81,11 @@ $request->map_url() // et $request->canonical_url()
 
 # Fonctionnalités pour le debug
 
+## Gestion d'erreurs
+On peut utiliser à la fois `trigger_error()` et les exceptions. Les exceptions non gérées seront capturées par le gestionnaire d'erreurs de Clémentine.
+
+Pour une gestion d'erreurs utilisateur, on pourra utiliser le [module errors](https://github.com/pa-de-solminihac/clementine-framework-module-errors), qui permet aux modules de gérer des flux d'erreurs (par exemple une série d'erreurs sur les champs d'un formulaire).
+
 ## Rapports d'erreur
 
 Lorsqu'une erreur PHP (notice, warning, fatal, ...) est détectée par le framework, celui-ci génère un rapport d'erreur contenant des informations sur l'erreur elle-même, un aperçu du code qui l'a causée, et des informations sur la requête, la configuration du serveur et du client, une backtrace.
