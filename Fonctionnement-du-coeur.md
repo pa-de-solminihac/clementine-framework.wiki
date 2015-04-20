@@ -13,22 +13,41 @@ Les URL sont découpées selon le schéma suivant :
 
 `http://www.monsite.com/`**{$controleur}**`/`**{$action}**
 
+#### Valeurs par défaut
+> Si l'URL ne permet pas de déterminer la valeur de {$controleur} ou {$action}, la valeur 'index' sera utilisée par défaut.
+
 ### Contrôleurs
 
 À partir ce découpage, le framework va lancer le **contrôleur** de l'application de la manière suivante : 
 ```php
-$controller = new {$controleur}Controller(...);
+$controller = new {$Controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
 Les contrôleurs : 
-- se trouvent dans les dossiers `ctrl` des modules du site
-- sont nommées selon la convention suivante : 
+- sont nommées par convention : 
 `ctrl/`_{$module}_**{$Controleur}**`Controller.php`
 - définissent une classe selon la convention suivante : 
 ```php
 class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
 {
+}
+```
+
+**Remarque**
+> Il faut bien veiller à respecter la casse, aussi bien dans le nom de fichier que dans le nom de la classe.
+
+#### Exemple
+Le controleur correspondant à l'URL http://www.monsite.com : 
+- se trouve dans le fichier `app/local/site/ctrl/siteIndexController.php`
+- définit la classe siteIndexController ainsi : 
+```php
+class siteIndexController extends siteIndexController_Parent
+{
+    public function indexAction($request, $params = null)
+    {
+        $this->data['name'] = 'Clementine';
+    }
 }
 ```
 
