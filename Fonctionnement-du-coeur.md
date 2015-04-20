@@ -2,10 +2,11 @@
 
 Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller).
 
+C'est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki/MIT_License).
+
+## Initialisation et routage
+
 Par défaut, toutes les URL sont capturées (grâce au fichier `.htaccess`) et passées au framework.
-
-
-## Initilialisation et routage
 
 La fonction `Clementine::run()` est appelée automatiquement. Elle va charger le framework et router les URL au sein de l'application.
 
