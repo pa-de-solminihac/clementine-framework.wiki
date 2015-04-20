@@ -1,10 +1,10 @@
 # Debug et gestion d'erreurs
 
-## Gestion d'erreurs utilisateur
+## Erreurs utilisateur
 
 Pour une gestion d'erreurs utilisateur, on pourra utiliser le [module errors](https://github.com/pa-de-solminihac/clementine-framework-module-errors), qui permet aux modules de gérer des flux d'erreurs (par exemple une série d'erreurs sur les champs d'un formulaire).
 
-## Gestion d'erreurs PHP
+## Erreurs PHP
 On peut utiliser à la fois `trigger_error()` et les exceptions. Les exceptions non gérées seront capturées par le gestionnaire d'erreurs de Clémentine.
 
 ## Rapports d'erreur
