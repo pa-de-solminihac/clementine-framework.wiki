@@ -24,10 +24,12 @@ $controller = new {$Controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
-Les contrôleurs : 
-- sont nommées par convention : 
+#### Conventions
+
+Par convention, les contrôleurs sont définis : 
+- dans un fichier : 
 `ctrl/`_{$module}_**{$Controleur}**`Controller.php`
-- définissent une classe selon la convention suivante : 
+- comme ceci : 
 ```php
 class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
 {
@@ -38,7 +40,7 @@ class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_
 > Il faut bien veiller à respecter la casse, aussi bien dans le nom de fichier que dans le nom de la classe.
 
 #### Exemple
-Le controleur correspondant à l'URL http://www.monsite.com : 
+Le contrôleur correspondant à l'URL `http://www.monsite.com` : 
 - se trouve dans le fichier `app/local/site/ctrl/siteIndexController.php`
 - définit la classe **s**ite**I**ndex**C**ontroller ainsi : 
 ```php
@@ -51,14 +53,26 @@ class siteIndexController extends siteIndexController_Parent
 }
 ```
 
-### Transmission des données à la **Vue**
+### Vues
 
 Après avoir exécuté le contrôleur de l'application, le framework va automatiquement _inclure_ la **vue** correspondante : 
 ```php
 $this->getBlock("$controleur/$action");
 ```
 
+**Remarque**
+> Les vues sont généralement constituées plusieurs blocs inclus. On les appelle donc plus souvent "blocks" que "vues".
+
+
+#### Conventions
+
 Le contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans son tableau `$this->data`. Ce tableau sera visible dans la vue sous le nom `$data`.
+
+Par convention, les vues sont définies : 
+- dans un fichier : 
+`view/`**{$controleur}**`/`**{$action}**`.php`
+- comme du code PHP généralement procédural, du HTML, du Javascript... 
+
 
 ### Modèles
 
@@ -70,6 +84,19 @@ $usersModel->needPrivilege('can_do_something');
 ```
 
 Les modèles peuvent être appelés depuis un contrôleur, une vue, un autre modèle ou un helper.
+
+#### Conventions
+
+Par convention, les modèles sont définis : 
+- dans un fichier : 
+`model/`_{$module}_**{$Modele}**`Model.php`
+- comme ceci : 
+```php
+class {$module}{$Modele}Model extends {$module}{$Modele}Model_Parent
+{
+}
+```
+
 
 ### Helpers
 
@@ -83,9 +110,25 @@ $errorsHelper->register_err(...);
 Les helpers peuvent être appelés depuis un contrôleur, une vue, un modèle ou un autre helper.
 
 
-## La configuration
+#### Conventions
+
+Par convention, les helpers sont définis : 
+- dans un fichier : 
+`model/`_{$module}_**{$Helper}**`Model.php`
+- comme ceci : 
+```php
+class {$module}{$Helper}Helper extends {$module}{$Helper}Helper_Parent
+{
+}
+```
+
+
+## Fichiers de configuration
 
 Dans les fichiers ```config.ini```, qui se surchargent en suivant l'ordre défini par le poids des modules, et détaillé dans la section ** Modules chargés (et poids)** du tableau de debug.
+
+
+
 
 # L'héritage dans Clémentine
 
