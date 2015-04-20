@@ -10,7 +10,9 @@ La fonction `Clementine::run()` va charger le framework et router les URL au sei
 
 Les URL sont découpées selon le schéma suivant : 
 
-`http://www.monsite.com/`**$controleur**`/`**$action**
+`http://www.monsite.com/`**{$controleur}**`/`**{$action}**
+
+### Contrôleurs
 
 À partir ce découpage, le framework va lancer le **contrôleur** de l'application de la manière suivante : 
 ```php
@@ -18,12 +20,16 @@ $controller = new {$controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
-Puis le framework va automatiquement _inclure_ la **vue** correspondante : 
+### Transmission des données à la **Vue**
+
+Après avoir exécuté le contrôleur de l'application, le framework va automatiquement _inclure_ la **vue** correspondante : 
 ```php
 $this->getBlock("$controleur/$action");
 ```
 
 Le contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans son tableau `$this->data`. Ce tableau sera visible dans la vue sous le nom `$data`.
+
+### Modèles
 
 Pour manipuler des objets métier, le contrôleur pourra faire appel à des **modèles** grâce à : 
 ```php
@@ -31,11 +37,19 @@ $usersModel = $this->getModel('users');
 $usersModel->needPrivilege('can_do_something');
 ```
 
-Sur le même modèle, on pourra utiliser des fonctions issues de **helpers** (ensembles de fonctions réunies par thème) : 
+Les modèles peuvent être appelés depuis un contrôleur, une vue, un autre modèle ou un helper.
+
+### Helpers
+
+Les **helpers** sont des ensembles de fonctions réunies par thème.
+On peut appeler des fonctions issues de **helpers** ainsi : 
 ```php
 $errorsHelper = $this->getHelper('errors');
 $errorsHelper->register_err(...);
 ```
+
+Les helpers peuvent être appelés depuis un contrôleur, une vue, un modèle ou un autre helper.
+
 
 ## La configuration
 
