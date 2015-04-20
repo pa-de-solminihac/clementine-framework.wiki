@@ -1,5 +1,19 @@
 # Fonctionnement MVC
 
+## Clementine::run();
+
+Par défaut, toutes les URL sont capturées par le fichier `.htaccess` et gérées par Clémentine.
+
+Elles sont découpées ainsi : http://www.monsite.com/{controleur}/{action}
+
+Clémentine va alors passer la main à votre code de la manière suivante : 
+```php
+$controller = new {$controleur}Controller();
+$controller->{$action}Action();
+```
+
+## Fonctions usuelles
+
 * ```$this->getModel()``` et ```$this->getHelper()```
 
 * ```$this->getController()``` et utilité de ```$this->data```
