@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-[[Principes de base|Fonctionnement du coeur]]
+[[Principes de base du MVC|Fonctionnement du coeur]]
 
 [[Héritage|Héritage]]
 
