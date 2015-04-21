@@ -4,6 +4,8 @@
 
 [[Principes de base du MVC|Fonctionnement du coeur]]
 
+[[Arborescence|Arborescence]]
+
 [[Héritage|Héritage]]
 
 [[Debug et gestion d'erreurs|Debug et gestion d'erreurs]]
