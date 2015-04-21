@@ -4,7 +4,7 @@
 
 [[Principes de base|Fonctionnement du coeur]]
 
-[[Héritage||Héritage]]
+[[Héritage|Héritage]]
 
 [[Debug et gestion d'erreurs|Debug et gestion d'erreurs]]
 
