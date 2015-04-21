@@ -34,7 +34,10 @@ $request->post('string', 'username');
 ```
 
 Ces wrapper prennent les paramètres suivants : 
-- **type** (obligatoire) : type PHP dans lequel sera castée la valeur récupérée. Par défaut, les données de type `string` sont filtrées par `strip_tags()`. Pour récupérer du code HTML, on disposera du type supplémentaire `html` (seul le code javascript sera alors filtré). Pour accéder aux données sans filtrage, on utilisera directement les tableaux `$request->GET`/`POST`/etc...  
+- **type** (obligatoire) : type PHP dans lequel sera castée la valeur récupérée.
+  - par défaut, les données de type `string` sont filtrées par `strip_tags()`.
+  - pour récupérer du code HTML, on disposera du type supplémentaire `html` (seul le code javascript sera alors filtré). 
+   - pour accéder aux données sans filtrage, on utilisera directement les tableaux `$request->GET`/`POST`/etc...  
 - **key** (obligatoire) : la clé de tableau associatif permettant d'accéder à la valeur souhaitée
 - __$options__ : un tableau d'options supplémentaires : 
   - `ifset`
