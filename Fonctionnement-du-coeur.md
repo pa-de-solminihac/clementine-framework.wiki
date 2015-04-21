@@ -19,7 +19,8 @@ Les URL sont découpées selon le schéma suivant :
 > Si l'URL ne permet pas de déterminer la valeur de {$controleur} ou {$action}, la valeur 'index' sera utilisée par défaut.
 
 **Remarque**
-> On peut aussi utiliser des URL réécrites. Voir l'utilisation de l'objet [[ClementineRequest|ClementineRequest]], des fonctions `map_url` / `canonical_url` voire du hook `before_request`
+> On peut aussi utiliser des URL réécrites. Voir la page sur l'utilisation de l'objet [[ClementineRequest|ClementineRequest]] à ce sujet
+
 
 ### Contrôleurs
 
@@ -165,4 +166,4 @@ $config = array(
 
 ### ClementineRequest
 
-[[Voir la page dédiée|ClementineRequest]]
+Les données de `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, ou `$_REQUEST` sont mises à disposition au travers d'un objet [[ClementineRequest|ClementineRequest]]. Vous devriez utiliser cet objet plutôt que ces tableaux pour que votre code soit davantage réutilisable.
