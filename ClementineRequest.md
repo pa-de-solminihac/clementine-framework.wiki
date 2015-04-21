@@ -62,4 +62,4 @@ Depuis ce hook, on peut appeler :
 
 `$request->INVOCATION_METHOD` indique la méthode d'invocation de PHP : 
 - `'URL'`
-- `'CLI'` : dans le cas d'une [[tâche CRON|]] par exemple
+- `'CLI'` : dans le cas d'une [[tâche CRON|Tâches CRON]] par exemple
