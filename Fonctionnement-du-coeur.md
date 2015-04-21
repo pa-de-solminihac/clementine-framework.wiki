@@ -19,7 +19,7 @@ Les URL sont découpées selon le schéma suivant :
 > Si l'URL ne permet pas de déterminer la valeur de {$controleur} ou {$action}, la valeur 'index' sera utilisée par défaut.
 
 **Remarque**
-> On peut aussi utiliser des URL réécrites. Voir l'utilisation de l'objet [[ClementineRequest|ClementineRequest]] et du hook `before_request`
+> On peut aussi utiliser des URL réécrites. Voir l'utilisation de l'objet [[ClementineRequest|ClementineRequest]], des fonctions `map_url` / `canonical_url` voire du hook `before_request`
 
 ### Contrôleurs
 
