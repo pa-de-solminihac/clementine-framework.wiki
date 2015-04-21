@@ -35,13 +35,17 @@ $request->post('string', 'username');
 
 Ces wrapper prennent les paramètres suivants : 
 - **type** (obligatoire) : type PHP dans lequel sera castée la valeur récupérée.
-  - par défaut, les données de type `string` sont filtrées par `strip_tags()`.
+  - les données de type `string` sont filtrées par `strip_tags()`.
   - pour récupérer du code HTML, on disposera du type supplémentaire `html` (seul le code javascript sera alors filtré). 
    - pour accéder aux données sans filtrage, on utilisera directement les tableaux `$request->GET`/`POST`/etc...  
 - **key** (obligatoire) : la clé de tableau associatif permettant d'accéder à la valeur souhaitée
 - __$options__ : un tableau d'options supplémentaires : 
-  - `ifset`
-  - `ifnotset`
+  - `ifset` : valeur à récupérer à la place du paramètre demandé si celui-ci __existe bien__ dans `$array`
+  - `ifnotset` : valeur à récupérer à la place du paramètre demandé si celui si __n'existe pas__ dans `$array`
+  - `non_vide` : si `$array[$key] == ''` et que ce paramètre est positionné, on considère que `!isset($array[$key])`. On renvoie donc `$ifnotset` le cas écheant.
+  - `trim` : `0` => pas de trim, `1` => trim normal, `2` => trim violent (supprime aussi tous les retours à la ligne).
+  - `striptags` : `0` => pas de strip_tags, `1` => strip_tags, `'<p><a>'` => liste des tags autorisés (strip tous les autres)
+
 
 ## Réécriture d'URLs
 
