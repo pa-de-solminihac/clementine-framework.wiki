@@ -164,7 +164,7 @@ $config = array(
 */
 ```
 
-### ClementineRequest
+### Gestion des requêtes HTTP avec ClementineRequest
 
 Les données de `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, ou `$_REQUEST` sont mises à disposition au travers d'un objet [[ClementineRequest|ClementineRequest]].
 
