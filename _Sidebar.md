@@ -2,7 +2,9 @@
 
 ## Utilisation
 
-[[Principes de fonctionnement|Fonctionnement du coeur]]
+[[Principes de base|Fonctionnement du coeur]]
+
+[[Héritage||Héritage]]
 
 [[Debug et gestion d'erreurs|Debug et gestion d'erreurs]]
 
