@@ -166,4 +166,6 @@ $config = array(
 
 ### ClementineRequest
 
-Les données de `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, ou `$_REQUEST` sont mises à disposition au travers d'un objet [[ClementineRequest|ClementineRequest]]. Vous devriez utiliser cet objet plutôt que ces tableaux pour que votre code soit davantage réutilisable.
+Les données de `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, ou `$_REQUEST` sont mises à disposition au travers d'un objet [[ClementineRequest|ClementineRequest]].
+
+Vous devriez utiliser cet objet plutôt que ces tableaux pour que votre code soit davantage réutilisable.
