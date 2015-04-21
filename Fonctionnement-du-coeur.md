@@ -1,8 +1,17 @@
 # Principe de fonctionnement MVC
 
-Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller).
+Clementine est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki/MIT_License).
 
-C'est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki/MIT_License).
+C'est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) découpé en modules faiblement couplés.
+
+Ce framework met en oeuvre de l'héritage au niveaux suivants : 
+- modèles
+- vues
+- contrôleurs
+- helpers
+- fichiers de configuration
+- parties de modules ou modules entiers
+
 
 ## Initialisation et routage
 
@@ -157,6 +166,13 @@ $config = array(
 */
 ```
 
+## Arborescence
+
+Explications sur le découpage en modules.
+
+Rappels sur `ctrl`, `model`, `helper`, `view`, et `etc`.
+
+Explications sur `lib`, `skin` et son `.htaccess`, et `upgrades`
 
 
 # L'héritage dans Clémentine
