@@ -60,9 +60,11 @@ class siteIndexController extends siteIndexController_Parent
 
 ### Vues
 
-Après avoir exécuté le contrôleur de l'application, le framework va automatiquement _inclure_ la **vue** correspondante : 
+Après avoir exécuté le contrôleur de l'application, le framework va automatiquement _inclure_ la **vue** correspondante en lui transmettant : 
+- les données qu'il a stocké dans `$this->data`
+- l'objet `$request` qu'il a lui même reçu
 ```php
-$this->getBlock("$controleur/$action");
+$this->getBlock("$controleur/$action", $this->data, $request);
 ```
 
 **Remarque**
