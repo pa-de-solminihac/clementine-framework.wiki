@@ -49,19 +49,11 @@ Ces wrapper prennent les paramètres suivants :
 
 ## Réécriture d'URLs
 
-### Tables de correspondance
+On peut utiliser le hook `before_request` pour réécrire les URL. 
 
-```php
-$request->map_url();
-```
-ou
-```php
-$request->canonical_url();
-```
-
-### Réécriture avancée
-
-Utiliser le hook `before_request`
+Depuis ce hook, on peut appeler : 
+- `$request->map_url()` : pour rediriger à la manière de `RewriteRule` (avec un pattern, une destination et un code HTTP optionnel)
+- `$request->canonical_url()` : pour rediriger une URL de manière canonique (afin d'éviter le duplicate content)
 
 
 ## Méthodes d'invocation
