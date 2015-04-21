@@ -165,8 +165,4 @@ $config = array(
 
 ### ClementineRequest
 
-```php
-$this->getRequest()
-$request->get('int', 'id_user'); // get, post, cookie, session, request...
-$request->map_url() // et $request->canonical_url()
-```
+[[Voir la page dédiée|ClementineRequest]]
