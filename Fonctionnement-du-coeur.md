@@ -4,14 +4,6 @@ Clementine est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki
 
 C'est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) découpé en modules faiblement couplés.
 
-Ce framework met en oeuvre de l'héritage au niveaux suivants : 
-- modèles
-- vues
-- contrôleurs
-- helpers
-- fichiers de configuration
-- parties de modules ou modules entiers
-
 
 ## Initialisation et routage
 
@@ -176,6 +168,14 @@ Explications sur `lib`, `skin` et son `.htaccess`, et `upgrades`
 
 
 # L'héritage dans Clémentine
+
+Le framework met en oeuvre de l'héritage au niveaux suivants : 
+- modèles
+- vues
+- contrôleurs
+- helpers
+- fichiers de configuration
+- parties de modules ou modules entiers
 
 ## le principe des overrides
 
