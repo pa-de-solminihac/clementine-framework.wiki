@@ -62,3 +62,10 @@ $request->canonical_url();
 ### Réécriture avancée
 
 Utiliser le hook `before_request`
+
+
+## Méthodes d'invocation
+
+`$request->METHOD` indique la méthode HTTP utilisée : `GET`, `POST`, `HEAD`, `OPTIONS`...
+
+`$request->INVOCATION_METHOD` indique la méthode d'invocation de PHP : `'URL'` ou `'CLI'`
