@@ -60,4 +60,6 @@ Depuis ce hook, on peut appeler :
 
 `$request->METHOD` indique la méthode HTTP utilisée : `GET`, `POST`, `HEAD`, `OPTIONS`...
 
-`$request->INVOCATION_METHOD` indique la méthode d'invocation de PHP : `'URL'` ou `'CLI'`
+`$request->INVOCATION_METHOD` indique la méthode d'invocation de PHP : 
+- `'URL'`
+- `'CLI'` : dans le cas d'une [[tâche CRON|]] par exemple
