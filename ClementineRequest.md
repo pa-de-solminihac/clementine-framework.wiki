@@ -1,12 +1,23 @@
 # ClementineRequest
 
-## Fonctions de base
-
 Récupérer un objet `$request` : 
 
 ```php
 $request = $this->getRequest();
 ```
+
+Les données de `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, ou `$_REQUEST` sont mises à disposition au travers d'un objet de la classe `ClementineRequest`.
+
+On les retrouve  dans l'objet `$request` : 
+```php
+Clementine::dump($request->GET);
+Clementine::dump($request->POST);
+Clementine::dump($request->SESSION);
+Clementine::dump($request->COOKIE);
+Clementine::dump($request->REQUEST);
+```
+
+## Fonctions de base
 
 Récupérer des valeurs dans `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, ou `$_REQUEST`
 
