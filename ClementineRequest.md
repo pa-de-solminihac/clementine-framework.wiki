@@ -61,5 +61,14 @@ Depuis ce hook, on peut appeler :
 `$request->METHOD` indique la méthode HTTP utilisée : `GET`, `POST`, `HEAD`, `OPTIONS`...
 
 `$request->INVOCATION_METHOD` indique la méthode d'invocation de PHP : 
-- `'URL'` : cas général, lorsque le site est appelé par Apache
-- `'CLI'` : dans le cas d'une [[tâche CRON|Tâches CRON]] par exemple
+- `'URL'` : cas général, lorsque l'application est appelée depuis une URL
+- `'CLI'` : lorsque l'application est invoquée en ligne de commande
+
+### Invocation en ligne de commande
+
+Pour invoquer l'application en ligne de commande : 
+```bash
+$ php index.php "http://www.site.com" "ctrl[/action]" "[id=1&query=string]"
+```
+
+dans le cas d'une [[tâche CRON|Tâches CRON]] par exemple
