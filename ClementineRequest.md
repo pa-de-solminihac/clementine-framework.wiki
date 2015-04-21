@@ -71,4 +71,4 @@ Pour invoquer l'application en ligne de commande :
 $ php index.php "http://www.site.com" "ctrl[/action]" "[id=1&query=string]"
 ```
 
-dans le cas d'une [[tâche CRON|Tâches CRON]] par exemple
+C'est utile dans le cas d'une [[tâche CRON|Tâches CRON]] par exemple.
