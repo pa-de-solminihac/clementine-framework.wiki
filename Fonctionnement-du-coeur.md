@@ -30,7 +30,7 @@ $controller = new {$Controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
-En savoir plus sur l'[[arborescence et les conventions concernant les contrôleurs|Arborescence et conventions#contrôleurs]]
+En savoir plus sur l' [[arborescence et les conventions concernant les contrôleurs|Arborescence et conventions#contrôleurs]]
 
 ### Vues
 
@@ -44,7 +44,7 @@ $this->getBlock("$controleur/$action", $this->data, $request);
 **Remarque**
 > Les vues sont généralement constituées plusieurs blocs inclus. On les appelle donc plus souvent "blocks" que "vues".
 
-En savoir plus sur l'[[arborescence et les conventions concernant les vues|Arborescence et conventions#vues]]
+En savoir plus sur l' [[arborescence et les conventions concernant les vues|Arborescence et conventions#vues]]
 
 
 ### Modèles
@@ -58,7 +58,7 @@ $usersModel->needPrivilege('can_do_something');
 
 Les modèles peuvent être appelés depuis un contrôleur, une vue, un autre modèle ou un helper.
 
-En savoir plus sur l'[[arborescence et les conventions concernant les modèles|Arborescence et conventions#modèles]]
+En savoir plus sur l' [[arborescence et les conventions concernant les modèles|Arborescence et conventions#modèles]]
 
 
 ### Helpers
@@ -72,7 +72,7 @@ $errorsHelper->register_err(...);
 
 Les helpers peuvent être appelés depuis un contrôleur, une vue, un modèle ou un autre helper.
 
-En savoir plus sur l'[[arborescence et les conventions concernant les modèles|Arborescence et conventions#modèles]]
+En savoir plus sur l' [[arborescence et les conventions concernant les modèles|Arborescence et conventions#modèles]]
 
 
 ### Fichiers de configuration
