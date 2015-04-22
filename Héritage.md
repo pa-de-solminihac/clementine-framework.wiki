@@ -8,7 +8,7 @@ Le framework met en oeuvre de l'héritage au niveaux suivants :
 - fichiers de configuration
 - parties de modules ou modules entiers
 
-## le principe des overrides
+## Héritage entre modules découplés
 
 Avec Clementine, l'héritage n'est jamais gravé dans le marbre. 
 
@@ -43,8 +43,13 @@ class Kittens extends Cats
 class Cats extends Animals
 ```
 
-C'est le framework qui définit l'héritage entre les classes. Pour qu'il le fasse dans le bon ordre, on va l'aider en affectant un poids à chaque module, grâce au fichier `etc/module.ini` de chacun : 
+### Poids d'un module
 
+C'est le framework qui définit l'héritage entre les classes. Pour qu'il le fasse dans le bon ordre, on va l'aider en affectant un poids à chaque module.
+
+Le poids d'un module est un `float`, compris entre `0` et `1`.
+
+Pour reprendre notre exemple, on définit les poids de chaque module ainsi : 
 - `app/local/kittens/etc/module.ini`
 ```ini
 version=1.0
@@ -65,25 +70,46 @@ version=1.0
 weight=0.55
 ```
 
+**Remarque**
 
-## surcharger proprement
+Le module `site` a traditionnellement un poids de `0.9`, afin de surcharger tous les autres modules.
 
-pour que les modules restent découplés
+### L'adoption
 
+On peut demander à Clémentine de faire hériter un module entier d'un autre module. Cela se fait dans le fichier `etc/config.ini` du module héritant : 
+```ini
+[clementine_inherit]
+animals=crud
+```
+
+
+## Surcharger
+
+### Contrôleurs, modèles, helpers
+
+Pour surcharger le contrôleur de l'URL `http://www.monsite.com/{$controleur}/{$action}` : 
+- créer (dans un module de poids plus élevé que celui qu'on veut surcharger) le fichier `ctrl/{$module}{$Controller}Controller.php` ainsi : 
 ```php
-public function indexAction($request, $params = null)
+class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
 {
-    // du code custom avant...
-    $ret = parent::indexAction($request, $params);
-    // ... ou du code custom après
-    return $ret;
+    public function {$action}Action($request, $params = null)
+    {
+        // du code custom avant...
+        $ret = parent::{$action}Action($request, $params);
+        // ... ou du code custom après
+        return $ret;
+    }
 }
 ```
 
+
 ## spécificité pour les blocks 
 
+- créer (dans un module de poids plus élevé que celui qu'on veut surcharger) le fichier `{$dossier}/{$vue}.php` : 
 ```php
+// du code custom avant...
 $this->getParentBlock();
+// ... ou du code custom après
 ```
 
 ## hooks basiques
@@ -92,6 +118,10 @@ $this->getParentBlock();
 - before_first_getController
 - before_controller_action
 - before_block_rendering
+
+### Définir ses propres hooks
+
+Une surcharge c'est un hook avant et un hook après. Si nécessaire, on peut quand même définir des hooks personnalisés.
 
 ## l'adoption
 
