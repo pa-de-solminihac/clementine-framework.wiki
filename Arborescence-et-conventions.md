@@ -1,7 +1,53 @@
 # Arborescence et conventions
 
-Explications sur le découpage en modules.
+Les fonctionnalités du framework sont réunies dans des modules.
 
-Rappels sur `ctrl`, `model`, `helper`, `view`, et `etc`.
+On distingue 2 types de modules : 
+- les **modules locaux**, situés dans `/app/local`.
+- les **modules partagés**, situés dans `/app/share`, et gérés exclusivement par l'installeur. Du fait des possibilités de surcharge de Clémentine, ils n'est jamais nécessaire de les modifier. C'est pourquoi il a été décidé que l'installeur puisse les supprimer et recréer à loisir. Si vous pensez avoir besoin de modifier un module share, surchargez le.
 
-Explications sur `lib`, `skin` et son `.htaccess`, et `upgrades`
+
+## Anatomie d'un module
+
+Chaque module est encapsulé dans un dossier, écrit en minuscule, sans caractères spéciaux.
+
+Le code spécifique d'un site se trouvera généralement dans le module local `site`.
+
+Un module peut contenir les dossiers suivants : 
+`ctrl`
+`model`
+`helper`
+`view`
+`skin`
+`lib`
+`upgrades`
+
+
+## Conventions de nommage
+
+Par convention, les contrôleurs sont définis : 
+- dans un fichier : 
+`ctrl/`_{$module}_**{$Controleur}**`Controller.php`
+- comme ceci : 
+```php
+class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
+{
+}
+```
+
+**Remarque**
+> Il faut bien veiller à respecter la casse, aussi bien dans le nom de fichier que dans le nom de la classe.
+
+#### Exemple
+Le contrôleur correspondant à l'URL `http://www.monsite.com` : 
+- se trouve dans le fichier `app/local/site/ctrl/siteIndexController.php`
+- définit la classe **s**ite**I**ndex**C**ontroller ainsi (notez la casse) : 
+```php
+class siteIndexController extends siteIndexController_Parent
+{
+    public function indexAction($request, $params = null)
+    {
+        $this->data['name'] = 'Clementine';
+    }
+}
+```
