@@ -1,4 +1,4 @@
-# Arborescence
+# Arborescence et conventions
 
 Explications sur le découpage en modules.
 
