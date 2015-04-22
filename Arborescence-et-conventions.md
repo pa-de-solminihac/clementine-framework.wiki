@@ -62,6 +62,7 @@ class siteIndexController extends siteIndexController_Parent
 }
 ```
 
+
 ### Vues
 
 Le contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans son tableau `$this->data`. Ce tableau sera visible dans la vue sous le nom `$data`.
@@ -75,4 +76,30 @@ Par convention, les vues sont définies :
 La vue pour notre contrôleur `siteIndexController->sayhelloAction()` peut être trouvée dans `app/local/site/view/index/sayhello.php`
 ```php
 echo 'Hello ' . $data['name'];
+```
+
+
+### Modèles
+
+Par convention, les modèles sont définis : 
+- dans un fichier : 
+`model/`_{$module}_**{$Modele}**`Model.php`
+- comme ceci : 
+```php
+class {$module}{$Modele}Model extends {$module}{$Modele}Model_Parent
+{
+}
+```
+
+
+### Helpers
+
+Par convention, les helpers sont définis : 
+- dans un fichier : 
+`model/`_{$module}_**{$Helper}**`Model.php`
+- comme ceci : 
+```php
+class {$module}{$Helper}Helper extends {$module}{$Helper}Helper_Parent
+{
+}
 ```
