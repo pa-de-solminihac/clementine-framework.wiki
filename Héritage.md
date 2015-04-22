@@ -83,7 +83,7 @@ animals=crud
 ```
 
 
-## Surcharger
+## Surcharger le code
 
 ### Contrôleurs, modèles, helpers
 
@@ -102,15 +102,31 @@ class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_
 }
 ```
 
+C'est le même principe pour les contrôleurs, les modèles et les helpers.
 
-## spécificité pour les blocks 
 
-- créer (dans un module de poids plus élevé que celui qu'on veut surcharger) le fichier `{$dossier}/{$vue}.php` : 
+### Surcharger des vues 
+
+- créer (dans un module de poids plus élevé que celui qu'on veut surcharger) le fichier `view/{$dossier}/{$vue}.php` : 
 ```php
 // du code custom avant...
 $this->getParentBlock();
 // ... ou du code custom après
 ```
+
+
+### Surcharger la configuration
+
+- créer (dans un module de poids plus élevé que celui qu'on veut surcharger) un fichier `etc/config.ini` : 
+```ini
+[section]
+cle=valeur
+```
+
+**Remarque**
+> La lecture des fichiers `.ini` utilise la fonctio PHP `parse_ini_file`. Cette fonction est un peu capricieuse avec les retours à la ligne en fin de fichier.
+> 
+> C'est pourquoi **il vaut mieux toujours laisser une ligne vide a la fin d'un fichier `.ini`**
 
 ## hooks basiques
 
