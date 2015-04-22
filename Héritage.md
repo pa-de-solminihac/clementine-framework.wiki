@@ -128,17 +128,25 @@ cle=valeur
 > 
 > C'est pourquoi **il vaut mieux toujours laisser une ligne vide a la fin d'un fichier `.ini`**
 
-## hooks basiques
 
-- before_request : généralement utilisé pour mettre en place de l'url rewriting
-- before_first_getController
-- before_controller_action
-- before_block_rendering
+## Sous-charger le code
+
+Le fonctionnement de l'héritage dans Clementine permet bien sûr de surcharger le code, mais également de le "sous-charger".
+
+En effet, les modules étant fortement découplés, on peut prendre un module existant et le faire hériter d'un autre module.
+
+Par exemple, on peut apporter toutes les fonctionnalités proposées par le module CRUD à un module existant (même un module partagé) en quelques lignes de code seulement !
+
+
+## Hooks
+
+Clementine définit de base les hooks suivants : 
+- `before_request` : généralement utilisé pour mettre en place de l'url rewriting
+- `before_first_getController`
+- `before_controller_action`
+- `before_block_rendering`
 
 ### Définir ses propres hooks
 
 Une surcharge c'est un hook avant et un hook après. Si nécessaire, on peut quand même définir des hooks personnalisés.
 
-## l'adoption
-
-Héritage de modules entiers par le fichier ```config.ini```
