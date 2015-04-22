@@ -24,6 +24,8 @@ _Liste d'adresses IP séparé par des virgules_
 **display_errors** : active l'affichage des erreurs
 _Valeurs :_ `[0,1]`
 
+> lorsque le debug est activé avec affichage des erreurs, certaines optimisations sont désactivées pour faciliter le développement (par exemple : on désactive la mise en cache dans APC des chemins vers les fichiers source)
+
 **send_errors_by_email** : active l'envoi d'erreurs par email.
 _Valeurs :_ `[0,1]`
 
