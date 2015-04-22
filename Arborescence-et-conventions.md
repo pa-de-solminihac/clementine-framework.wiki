@@ -30,6 +30,9 @@ Un module peut contenir les dossiers suivants :
 
 ## Conventions de nommage
 
+Pour être gérés par Clementine, les fichiers, classes et fonctions doivent respecter les conventions de nommage suivantes.
+
+
 ### Contrôleurs
 
 Par convention, les contrôleurs sont définis ainsi : 
