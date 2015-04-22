@@ -25,13 +25,16 @@ Un module peut contenir les dossiers suivants :
 
 ## Conventions de nommage
 
-Par convention, les contrôleurs sont définis : 
+Par convention, les contrôleurs sont définis ainsi : 
 - dans un fichier : 
 `ctrl/`_{$module}_**{$Controleur}**`Controller.php`
 - comme ceci : 
 ```php
 class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
 {
+    public function {$action}Action($request, $params = null)
+    {
+    }
 }
 ```
 
@@ -41,13 +44,13 @@ class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_
 #### Exemple
 Le contrôleur correspondant à l'URL `http://www.monsite.com` : 
 - se trouve dans le fichier `app/local/site/ctrl/siteIndexController.php`
-- définit la classe **s**ite**I**ndex**C**ontroller ainsi (notez la casse) : 
+- définit la classe **s**ite**I**ndex**C**ontroller avec une action sayhello**A**ction ainsi : 
 ```php
 class siteIndexController extends siteIndexController_Parent
 {
-    public function indexAction($request, $params = null)
+    public function sayhelloAction($request, $params = null)
     {
-        $this->data['name'] = 'Clementine';
+        $this->data['name'] = 'World';
     }
 }
 ```
