@@ -30,34 +30,7 @@ $controller = new {$Controleur}Controller(...);
 $controller->{$action}Action(...);
 ```
 
-#### Conventions
-
-Par convention, les contrôleurs sont définis : 
-- dans un fichier : 
-`ctrl/`_{$module}_**{$Controleur}**`Controller.php`
-- comme ceci : 
-```php
-class {$module}{$Controleur}Controller extends {$module}{$Controleur}Controller_Parent
-{
-}
-```
-
-**Remarque**
-> Il faut bien veiller à respecter la casse, aussi bien dans le nom de fichier que dans le nom de la classe.
-
-#### Exemple
-Le contrôleur correspondant à l'URL `http://www.monsite.com` : 
-- se trouve dans le fichier `app/local/site/ctrl/siteIndexController.php`
-- définit la classe **s**ite**I**ndex**C**ontroller ainsi (notez la casse) : 
-```php
-class siteIndexController extends siteIndexController_Parent
-{
-    public function indexAction($request, $params = null)
-    {
-        $this->data['name'] = 'Clementine';
-    }
-}
-```
+En savoir plus sur l'[[arborescence et les conventions concernant les contrôleurs|Arborescence et conventions#contrôleurs]]
 
 ### Vues
 
@@ -71,15 +44,7 @@ $this->getBlock("$controleur/$action", $this->data, $request);
 **Remarque**
 > Les vues sont généralement constituées plusieurs blocs inclus. On les appelle donc plus souvent "blocks" que "vues".
 
-
-#### Conventions
-
-Le contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans son tableau `$this->data`. Ce tableau sera visible dans la vue sous le nom `$data`.
-
-Par convention, les vues sont définies : 
-- dans un fichier : 
-`view/`**{$controleur}**`/`**{$action}**`.php`
-- comme du code PHP généralement procédural, du HTML, du Javascript... 
+En savoir plus sur l'[[arborescence et les conventions concernant les vues|Arborescence et conventions#vues]]
 
 
 ### Modèles
@@ -93,17 +58,7 @@ $usersModel->needPrivilege('can_do_something');
 
 Les modèles peuvent être appelés depuis un contrôleur, une vue, un autre modèle ou un helper.
 
-#### Conventions
-
-Par convention, les modèles sont définis : 
-- dans un fichier : 
-`model/`_{$module}_**{$Modele}**`Model.php`
-- comme ceci : 
-```php
-class {$module}{$Modele}Model extends {$module}{$Modele}Model_Parent
-{
-}
-```
+En savoir plus sur l'[[arborescence et les conventions concernant les modèles|Arborescence et conventions#modèles]]
 
 
 ### Helpers
@@ -117,18 +72,7 @@ $errorsHelper->register_err(...);
 
 Les helpers peuvent être appelés depuis un contrôleur, une vue, un modèle ou un autre helper.
 
-
-#### Conventions
-
-Par convention, les helpers sont définis : 
-- dans un fichier : 
-`model/`_{$module}_**{$Helper}**`Model.php`
-- comme ceci : 
-```php
-class {$module}{$Helper}Helper extends {$module}{$Helper}Helper_Parent
-{
-}
-```
+En savoir plus sur l'[[arborescence et les conventions concernant les modèles|Arborescence et conventions#modèles]]
 
 
 ### Fichiers de configuration
