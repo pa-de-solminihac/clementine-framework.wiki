@@ -19,13 +19,15 @@ Chaque module est encapsulé dans un dossier, écrit en minuscule, sans caractè
 Le code spécifique d'un site se trouvera généralement dans le module local `site`.
 
 Un module peut contenir les dossiers suivants : 
-`ctrl`
-`model`
-`helper`
-`view`
-`skin`
-`lib`
-`upgrades`
+- `ctrl` : contient les classes des contrôleurs
+- `model` : contient les classes des modèles
+- `helper` : contient les classes des helpers
+- `view` : contient les vues
+  - `{$controleur}/{$action}.php` contient la vue qui est automatiquement appelée après exécution du contrôleur
+  - `dossier/sous_dossier/vue.php` fonctionne aussi, si on appelle `$this->getBlock(`dossier/sous_dossier/vue`, $data, $request)`
+- `skin` : contient les fichiers disponibles au chargement par le navigateur, souvent organisés en sous dossiers : `css`, `js`, `images`, `fonts`...
+- `lib` : contient les librairies PHP "importées", comme [PHPMailer](https://github.com/PHPMailer/PHPMailer) par exemple
+- `upgrades` (seulement pour les modules locaux) : contient les scripts de migration de la base de données. Les scripts de migration des modules partagés sont gérés dans leurs propres dépôts.
 
 
 ## Conventions de nommage
