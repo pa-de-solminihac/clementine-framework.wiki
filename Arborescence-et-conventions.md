@@ -30,6 +30,8 @@ Un module peut contenir les dossiers suivants :
 
 ## Conventions de nommage
 
+### Contrôleurs
+
 Par convention, les contrôleurs sont définis ainsi : 
 - dans un fichier : 
 `ctrl/`_{$module}_**{$Controleur}**`Controller.php`
@@ -58,4 +60,19 @@ class siteIndexController extends siteIndexController_Parent
         $this->data['name'] = 'World';
     }
 }
+```
+
+### Vues
+
+Le contrôleur pourra mettre à disposition de la vue des **données** en les stockant dans son tableau `$this->data`. Ce tableau sera visible dans la vue sous le nom `$data`.
+
+Par convention, les vues sont définies : 
+- dans un fichier : 
+`view/`**{$controleur}**`/`**{$action}**`.php`
+- comme du code PHP généralement procédural, du HTML, du Javascript... 
+
+#### Exemple
+La vue pour notre contrôleur `siteIndexController->sayhelloAction()` peut être trouvée dans `app/local/site/view/index/sayhello.php`
+```php
+echo 'Hello ' . $data['name'];
 ```
