@@ -42,6 +42,10 @@ _Valeurs :_ `[0,1]`
 **error_log** : chemin vers le fichier de log.
 _Valeurs :_ `/path/to/writable/file.log`
 
+## Dump
+
+Utiliser `Clementine::dump()` pour faire un dump lisible d'une variable quelconque (cela utilise la fonction PHP [var_export](http://php.net/manual/fr/function.var-export.php)).
+
 ## Logs et suivi
 
 Utiliser `Clementine::log()` à la place de l'habituel `error_log()` pour logguer n'importe quel objet, avec éventuellement une sortie colorée.
