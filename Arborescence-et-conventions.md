@@ -8,10 +8,9 @@ On distingue 2 types de modules :
 
 **Important**
 
-Du fait des possibilités de surcharge de Clémentine, ils n'est jamais nécessaire de les modifier. C'est pourquoi il a été décidé que l'installeur puisse les supprimer et recréer à loisir.
+> Du fait des possibilités de surcharge de Clémentine, ils n'est jamais nécessaire de les modifier. C'est pourquoi il a été décidé que l'installeur puisse les supprimer et recréer à loisir.
 
 **Si vous pensez avoir besoin de modifier un fichier d'un module share, réfléchissez un peu plus, et surchargez le plutôt.**
-
 
 ## Anatomie d'un module
 
