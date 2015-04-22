@@ -6,7 +6,7 @@
 
 [[Gestion des requêtes HTTP|ClementineRequest]]
 
-[[Arborescence|Arborescence]]
+[[Arborescence et conventions|Arborescence et conventions]]
 
 [[Héritage|Héritage]]
 
