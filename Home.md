@@ -4,6 +4,8 @@ Clementine est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki
 
 C'est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) découpé en modules faiblement couplés.
 
+# Principes de base
+
 ## Initialisation et routage
 
 Par défaut, toutes les URL sont capturées (grâce au fichier `.htaccess`) et passées au framework.
