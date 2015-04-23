@@ -1,9 +1,8 @@
-# Principe de fonctionnement MVC
+# Présentation
 
 Clementine est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki/MIT_License).
 
 C'est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) découpé en modules faiblement couplés.
-
 
 ## Initialisation et routage
 
