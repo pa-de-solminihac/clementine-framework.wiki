@@ -1,4 +1,4 @@
-# Documentation
+# Sommaire
 
 [[Présentation et principes|Home]]
 
