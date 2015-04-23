@@ -1,4 +1,4 @@
-# Table des matières
+# Sommaire
 
 [[Présentation et principes|Home]]
 
