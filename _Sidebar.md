@@ -1,6 +1,6 @@
 # Documentation
 
-[[Présentation|Home]]
+[[Présentation et principes|Home]]
 
 ## Utilisation
 
