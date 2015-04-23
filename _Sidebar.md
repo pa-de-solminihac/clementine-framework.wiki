@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-[[Principes de base du MVC||Home]]
+[[Principes de base|Home]]
 
 [[Gestion des requêtes HTTP|ClementineRequest]]
 
