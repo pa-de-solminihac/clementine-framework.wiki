@@ -1,8 +1,8 @@
 # Documentation
 
-## Utilisation
+[[Présentation|Home]]
 
-[[Principes de base|Home]]
+## Utilisation
 
 [[Gestion des requêtes HTTP|ClementineRequest]]
 
