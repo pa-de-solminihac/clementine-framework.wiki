@@ -64,7 +64,7 @@ Pour publier une nouvelle version du module ```users```, dont les sources sont d
 
 ## Troubleshooting
 
-*Comment supprimer une version __N.m__ d'un module __monmodule__ publiée par erreur ?*
+### Supprimer une version __N.m__ d'un module __monmodule__ publiée par erreur
 ```bash
 cd modules/monmodule/trunk
 # corriger le numero de version dans etc/module.ini
