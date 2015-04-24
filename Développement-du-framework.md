@@ -61,3 +61,20 @@ Pour publier une nouvelle version du module ```users```, dont les sources sont d
 * créer la nouvelle version : ```./create_package.sh users N.m``` (où ```N.m``` est le numéro de version)
 * c'est presque fini, il suffit de suivre les indications...
 
+
+## Troubleshooting
+
+*Comment supprimer une version __N.m__ d'un module __monmodule__ publiée par erreur ?*
+```bash
+cd modules/monmodule/trunk
+# corriger le numero de version dans etc/module.ini
+git tag -d N.m
+git push origin :refs/tags/N.m
+cd ../repository/scripts
+git rm -r versions/N.m
+git commit -a versions/N.m
+git push
+git tag -d N.m
+git push origin :refs/tags/N.m
+```
+Puis il faut mettre à jour le dépot pour qu'il prenne en compte la modif.
