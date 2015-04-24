@@ -20,6 +20,7 @@ Explique comment publier ses modules, gérer les mises à jour scriptées, déve
 
 ## TODO
 - mettre à jour la documentation du module `users`
+- documenter le module `cssjs`
 - documenter le module `design`
 - générer la documentation technique
 - mises à jour scriptées
