@@ -17,7 +17,7 @@ log_queries=0 ; log les requêtes avec la fonction error_log
 use_apc=1     ; utiliser le cache APC
 ```
 
-## Tags et debug
+## Requêtes taggées et debug
 Avec ce module, on peut taguer toutes les requêtes exécutées entre 2 points du code :
 ```php
 $this->getModel('db')->tag('red');
