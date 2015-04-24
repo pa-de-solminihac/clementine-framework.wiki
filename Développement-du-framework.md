@@ -37,7 +37,7 @@ Le script va créer l'arborescence nécessaire dans un dossier __clementine__ et
 
 __Performances__ : il est conseillé d'installer [GNU parallel](http://www.gnu.org/software/parallel/) pour que le script puisse lancer les téléchargements en parallèle.
 
-## Explications sur l'arborescence du repository Clementine
+## Arborescence du dépôt
 
 Le développement du framework Clementine est organisé selon une arborescence précise : 
 
@@ -60,6 +60,15 @@ Pour publier une nouvelle version du module ```users```, dont les sources sont d
 * aller dans le dossier devtools : ```cd ../../../devtools/```
 * créer la nouvelle version : ```./create_package.sh users N.m``` (où ```N.m``` est le numéro de version)
 * c'est presque fini, il suffit de suivre les indications...
+
+## Mettre à jour le dépot
+
+```bash
+# se connecter en ssh au depot
+cd devtools
+git pull
+./update_repository.sh
+```
 
 
 ## Troubleshooting
