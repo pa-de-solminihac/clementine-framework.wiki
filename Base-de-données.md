@@ -32,7 +32,7 @@ Un **tag** peut être une _valeur spéciale_ ou un _texte_ :
 - un texte sera affiché tel quel. On peut s'en servir pour filtrer le log d'erreurs avec `grep`. On peut aussi utiliser les 2 paramètres `opening_tag` et `closing_tag` avec du code HTML pour mettre en évidence certaines requêtes dans le tableau d'erreurs.
 
 
-## Publier une nouvelle version d'un module, mises à jour scriptées
+## Mises à jour de la base de données
 
 On publier les migrations de la base de données dans des fichiers de la forme suivante :
 `app/local/site/upgrades/YYYY-mm-dd.php`
@@ -65,3 +65,8 @@ return true;
 ```
 
 On lance ensuite l'installeur, qui appliquera les fichiers de mise à jour dans l'ordre alphabétique (donc chronologique selon le nom de fichiers adopté ici).
+
+**Remarque**
+
+> Il est tout à fait envisageable d'ajouter dans ces scripts des modifications qui affecteraient autre chose que la base de données...
+
