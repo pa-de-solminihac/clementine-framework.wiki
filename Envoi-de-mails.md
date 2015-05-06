@@ -16,6 +16,20 @@ $mailer = $this->getHelper('mailer');
 $mailer->send($params);
 ```
 
+##Envoyer un email
+```php
+$mailData = array(
+    'from' => 'exp@domain.com',
+    'fromname' => 'Expeditor on domain',
+    'to' => 'dest@domain.com',
+    'toname' => 'Dest on Domain',
+    'title' => 'Hello world',
+    'message_html' => 'Hello <strong>world</strong>',
+);
+$mailHelper = $this->getHelper('mail');
+$mailHelper->send($mailData);
+```
+
 ##Définir plusieurs mailers
 
 Pour définir de nouveaux mailers, il suffit d'utiliser la fonctionnalité d'adoption proposée par Clémentine :
