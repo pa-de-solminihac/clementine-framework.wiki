@@ -26,8 +26,7 @@ $mailData = array(
     'title' => 'Hello world',
     'message_html' => 'Hello <strong>world</strong>',
 );
-$mailHelper = $this->getHelper('mail');
-$mailHelper->send($mailData);
+$this->getHelper('mail')->send($mailData);
 ```
 
 ##Définir plusieurs mailers
