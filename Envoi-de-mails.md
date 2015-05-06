@@ -18,15 +18,12 @@ $mailer->send($params);
 
 ##Envoyer un email
 ```php
-$mailData = array(
-    'from' => 'exp@domain.com',
-    'fromname' => 'Expeditor on domain',
-    'to' => 'dest@domain.com',
-    'toname' => 'Dest on Domain',
-    'title' => 'Hello world',
+$this->getHelper('mail')->send(array(
+    'from'         => 'exp@domain.com',
+    'to'           => 'dest@domain.com',
+    'title'        => 'Hello world',
     'message_html' => 'Hello <strong>world</strong>',
-);
-$this->getHelper('mail')->send($mailData);
+));
 ```
 
 ##Définir plusieurs mailers
