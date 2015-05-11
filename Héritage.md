@@ -71,8 +71,7 @@ weight=0.55
 ```
 
 **Remarque**
-
-Le module `site` a traditionnellement un poids de `0.9`, afin de surcharger tous les autres modules.
+> Le module `site` a traditionnellement un poids de `0.9`, afin de surcharger tous les autres modules.
 
 ### L'adoption
 
@@ -84,6 +83,13 @@ animals=crud
 
 
 ## Surcharger le code
+
+**Important**
+> Avec Clementine, lorsqu'on surcharge un élément, il ne faut pas oublier que notre surcharge s'intègre dans un tout.
+>
+> Pour ne pas masquer les éventuelles autres surcharges faites par d'autres modules, il ne faut pas oublier de les appeler dans notre surcharge : 
+> - pour une fonction (cas des contrôleurs, modèles et helpers), on appellera `parent::`
+> - pour une vue on appellera `$this->getParentBlock(...)`
 
 ### Contrôleurs, modèles, helpers
 
@@ -135,7 +141,7 @@ Le fonctionnement de l'héritage dans Clementine permet bien sûr de surcharger 
 
 En effet, les modules étant fortement découplés, on peut prendre un module existant et le faire hériter d'un autre module.
 
-Par exemple, on peut apporter toutes les fonctionnalités proposées par le module CRUD à un module existant (même un module partagé) en quelques lignes de code seulement !
+Par exemple, on peut apporter toutes les fonctionnalités proposées par le module CRUD à un module existant (même un module partagé) en quelques lignes de code seulement.
 
 
 ## Hooks
