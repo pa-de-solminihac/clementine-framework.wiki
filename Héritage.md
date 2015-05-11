@@ -84,12 +84,11 @@ animals=crud
 
 ## Surcharger le code
 
-**Important**
-> Avec Clementine, lorsqu'on surcharge un élément, il ne faut pas oublier que notre surcharge s'intègre dans un tout.
->
-> Pour ne pas masquer les éventuelles autres surcharges faites par d'autres modules, il ne faut pas oublier de les appeler dans notre surcharge : 
-> - pour une fonction (cas des contrôleurs, modèles et helpers), on appellera `parent::`
-> - pour une vue on appellera `$this->getParentBlock(...)`
+**Lorsqu'on surcharge un élément, notre surcharge s'intègre dans un tout.**
+
+Pour ne pas masquer les éventuelles autres surcharges faites par d'autres modules, il ne faut pas oublier de les appeler dans notre surcharge : 
+- pour une fonction (cas des contrôleurs, modèles et helpers), on appellera `parent::`
+- pour une vue on appellera `$this->getParentBlock(...)`
 
 ### Contrôleurs, modèles, helpers
 
