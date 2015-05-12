@@ -81,6 +81,14 @@ On peut demander à Clémentine de faire hériter un module entier d'un autre mo
 animals=crud
 ```
 
+**Remarque**
+> `clementine_inherit` est un raccourci pour : 
+> - `clementine_inherit_model`
+> - `clementine_inherit_view`
+> - `clementine_inherit_controller`
+> - `clementine_inherit_helper`
+> - `clementine_inherit_config`
+> On peut préciser davantage l'héritage souhaité en utilisant ces derniers.
 
 ## Surcharger le code
 
