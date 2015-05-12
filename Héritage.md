@@ -88,6 +88,7 @@ animals=crud
 > - `clementine_inherit_controller`
 > - `clementine_inherit_helper`
 > - `clementine_inherit_config`
+> 
 > On peut préciser davantage l'héritage souhaité en utilisant ces derniers.
 
 ## Surcharger le code
