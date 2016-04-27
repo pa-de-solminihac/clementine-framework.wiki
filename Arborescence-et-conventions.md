@@ -101,7 +101,7 @@ class {$module}{$Modele}Model extends {$module}{$Modele}Model_Parent
 
 Par convention, les helpers sont définis : 
 - dans un fichier : 
-`model/`_{$module}_**{$Helper}**`Model.php`
+`helper/`_{$module}_**{$Helper}**`Helper.php`
 - comme ceci : 
 ```php
 class {$module}{$Helper}Helper extends {$module}{$Helper}Helper_Parent
