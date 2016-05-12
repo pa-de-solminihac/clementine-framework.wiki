@@ -108,3 +108,45 @@ class {$module}{$Helper}Helper extends {$module}{$Helper}Helper_Parent
 {
 }
 ```
+
+## Fonctionnement multisite
+
+Le fonctionnement multisite sans casser la compatibilité ascendante est possible :
+- partie commune à tous les sites, en ne changeant rien au fonctionnement actuel
+  + modules dans `app/share` et `app/local`
+- partie spécifique à chaque site dans `app/monsite1.com`, `app/monsite2.com`, etc...
+  + chaque site dispose, en plus de ceux de la partie commune, de ses propres modules dans `app/monsite1.com/share` et `app/monsite1.com/local`
+- possibilité d'avoir des alias
+  + en créant simplement un fichier vide `app/www.monalias.fr/alias-monsite1.com` on définit `www.monalias.fr` comme alias de `monsite1.com`
+
+__Organisation de l'arborescence__
+```bash
+# modules communs à tous les sites
+app/local
+app/share
+
+# modules spécifiques au site ndd1.com
+app/ndd1.com/local
+app/ndd1.com/share
+
+# modules spécifiques au site ndd2.com
+app/ndd2.com/local
+app/ndd2.com/share
+
+# déclaration de www.monalias.com comme alias de ndd1.com
+app/www.monalias.com/alias-ndd1.com
+```
+
+__Constantes__
+
+Le framework définira automatiquement les constantes de base en fonction du site sur lequel on est 
+- `__WWW__`
+- `__BASE_URL__`
+- `__WWW_ROOT__`
+- `__SERVER_NAME__`
+- `__CLEMENTINE_HOST__`
+
+__Remarques__
+
+- les constantes `__FILES_ROOT_*__` et `__WWW_ROOT_*__` seront comme toujours définies de manière adéquate pour pointer sur chaque module.
+- la partie commune à tous les sites fait office de site par défaut (on peut changer ce comportement très facilement cependant)
