@@ -150,3 +150,14 @@ __Remarques__
 
 - les constantes `__FILES_ROOT_*__` et `__WWW_ROOT_*__` seront comme toujours définies de manière adéquate pour pointer sur chaque module.
 - la partie commune à tous les sites fait office de site par défaut (on peut changer ce comportement très facilement cependant)
+
+### Passer d'un monosite à un multisite
+
+En fonctionnement multisite, le module `site` peut exister à la fois dans `app/site1.com/local` et `app/site2.com/local`. On peut ainsi avoir un fichier de configuration différent pour `site1.com` et `site2.com`. Cela permet par exemple de partager la base de code tout en travaillant dans des bases de données séparées. L'installeur chargera le fichier `config.ini` adéquat en se basant sur le nom de domaine depuis lequel il est appelé.
+
+Lorsqu'on veut passer d'un fonctionnement monosite (avec un dossier `app/local/site`) à un fonctionnement multisite (avec `app/site1.com/local/site` et `app/site2.com/local/site`), on ne peut pas avoir `site` à la fois dans la partie commune `app/local` et dans la partie spécifique à une site (`app/site1.com/local`).
+
+Une possibilité dans un tel cas est de renommer le module `app/local/site` en autre chose, par exemple `app/local/common`. Il faudra alors informer l'installeur de cette modification (pour qu'il n'essaye pas de réappliquer les mises à jour de base de données) : 
+```sql
+UPDATE `clementine_installer_modules` SET `module` = 'common' WHERE `clementine_installer_modules`.`module` = 'site'; 
+```
