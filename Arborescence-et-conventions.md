@@ -159,5 +159,6 @@ Lorsqu'on veut passer d'un fonctionnement monosite (avec un dossier `app/local/s
 
 Une possibilité dans un tel cas est de renommer le module `app/local/site` en autre chose, par exemple `app/local/common`. Il faudra alors informer l'installeur de cette modification (pour qu'il n'essaye pas de réappliquer les mises à jour de base de données) : 
 ```sql
-UPDATE `clementine_installer_modules` SET `module` = 'common' WHERE `clementine_installer_modules`.`module` = 'site'; 
+UPDATE `clementine_installer_modules` SET `module` = 'common' 
+ WHERE `clementine_installer_modules`.`module` = 'site'; 
 ```
