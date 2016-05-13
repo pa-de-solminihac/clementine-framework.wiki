@@ -1,25 +1,41 @@
 # Présentation
 
-Clementine est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki/MIT_License).
+Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) PHP. C'est un logiciel libre sous [licence MIT](http://en.wikipedia.org/wiki/MIT_License).
 
-C'est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) découpé en modules faiblement couplés.
+
+# Installation
+
+* Récupérez la [dernière version](http://clementine.quai13.com/repository/clementine-framework/clementine-framework.zip) et décompressez la dans un dossier __my_directory__
+* Pointez votre navigateur sur __my_directory__ et laissez vous guider par l'installeur :
+[http://localhost/__my_directory__/](http://localhost/my_directory/)
+
+[Site officiel](http://clementine.quai13.com/)
+
 
 # Principes de base
 
+Clementine est un framework MVC PHP dont le code est organisé sous la forme de modules faiblement couplés.
+
+Tout module peut être surchargé par un autre module, selon le principe de l'héritage de la programmation orientée objet. L'ordre dans lequel les modules héritent les uns des autres n'est défini strictement par les modules, c'est le framework qui le décide.
+
+Cela garantit que toute surcharge reste elle-même surchargeable.
+
 ## Initialisation et routage
 
-Par défaut, toutes les URL sont capturées (grâce au fichier `.htaccess`) et passées au framework.
-
-La fonction `Clementine::run()` est appelée automatiquement. Elle va charger le framework et router les URL au sein de l'application.
-
-Les URL sont découpées selon le schéma suivant : 
+Par défaut, toutes les URL sont capturées par le framework grâce au fichier `/.htaccess`, qui va les analyser selon le schéma suivant : 
 
 `http://www.monsite.com/`**{$controleur}**`/`**{$action}**
+
+La partie `/**{$controleur}**/**{$action}**` s'appelle `REQUEST_URI`.
+
+Par convention : 
+- le premier mot de cette `REQUEST_URI` désigne la classe contrôleur du MVC qui sera ouverte. On dit que cette classe est le Contrôleur correspondant à la requête. 
+- le deuxième mot de cette `REQUEST_URI` désigne la fonction à exécuter au sein de cette classe. On dit que cette fonction est l'Action du Contrôleur.
 
 #### Valeurs par défaut
 > Si l'URL ne permet pas de déterminer la valeur de {$controleur} ou {$action}, la valeur 'index' sera utilisée par défaut.
 
-**Remarque**
+#### URL Rewriting
 > On peut aussi utiliser des URL réécrites. Voir la page sur l'utilisation de l'objet [[ClementineRequest|ClementineRequest]] à ce sujet
 
 
