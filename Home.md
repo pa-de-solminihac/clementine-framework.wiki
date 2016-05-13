@@ -9,8 +9,6 @@ Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93vie
 * Pointez votre navigateur sur __my_directory__ et laissez vous guider par l'installeur :
 [http://localhost/__my_directory__/](http://localhost/my_directory/)
 
-[Site officiel](http://clementine.quai13.com/)
-
 
 # Principes de base
 
