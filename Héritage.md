@@ -142,7 +142,7 @@ cle=valeur
 ```
 
 **Remarque**
-> La lecture des fichiers `.ini` utilise la fonctio PHP `parse_ini_file`. Cette fonction est un peu capricieuse avec les retours à la ligne en fin de fichier.
+> La lecture des fichiers `.ini` utilise la fonction PHP `parse_ini_file`. Cette fonction est un peu capricieuse avec les retours à la ligne en fin de fichier.
 > 
 > C'est pourquoi **il vaut mieux toujours laisser une ligne vide a la fin d'un fichier `.ini`**
 
