@@ -14,38 +14,42 @@ Avec Clementine, l'héritage n'est jamais gravé dans le marbre.
 
 Ainsi, si on a un module `kittens` et un module `animals`, on écrira jamais :  
 ```php
-// exemple de ce qu'il ne faut pas faire
+// exemple de ce qu'il ne faut plus faire
 class Animals
 class Kittens extends Animals
 ```
 
 À la place, on écrit : 
 ```php
+// exemple de ce qu'il faut faire à la place
 class Animals extends Animals_Parent
 class Kittens extends Kittens_Parent
 ```
 
-Alors, Clementine comprendra automatiquement que 
+En se basant sur le **poids des modules**, Clementine déterminera automatiquement que 
 ```php
 class Kittens_Parent extends Animals
 ```
 
-Ainsi, chaque module de Clementine est comme un calque dans une image Photoshop.
-
-Cela permet d'avoir des modules faiblement couplés. Ainsi, on pourra toujours intercaler un module entre `kittens` et `animals`, sans rien changer dans le code de ceux-ci, en créant un module `cats` par exemple : 
+En fait, chaque module de Clementine est comme un calque dans une image Photoshop. On pourra toujours intercaler un module entre `kittens` et `animals`, sans rien changer dans le code de ceux-ci, en créant un module `cats` par exemple : 
 ```php
 class Cats extends Cats_Parents
 ```
 
-Alors, Clementine comprendra automatiquement que : 
+Toujours en se basant sur le poids des modules, Clementine déterminera automatiquement que : 
 ```php
 class Kittens extends Cats
 class Cats extends Animals
 ```
 
+On n'écrit plus l'ordre des dépendances dans le code, c'est Clémentine qui le détermine en se basant sur le poids.
+
+Cela permet d'avoir des modules très faiblement couplés. 
+
+
 ### Poids d'un module
 
-C'est le framework qui définit l'héritage entre les classes. Pour qu'il le fasse dans le bon ordre, on va l'aider en affectant un poids à chaque module.
+Comme vu précédemment, c'est le framework qui définit l'héritage entre les classes. Pour qu'il le fasse dans le bon ordre, on va l'aider en affectant un poids à chaque module.
 
 Le poids d'un module est un `float`, compris entre `0` et `1`.
 
