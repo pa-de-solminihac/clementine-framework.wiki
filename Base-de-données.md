@@ -35,7 +35,7 @@ Un **tag** peut être une _valeur spéciale_ ou un _texte_ :
 ## Mises à jour de la base de données
 
 On publier les migrations de la base de données dans des fichiers de la forme suivante :
-`app/local/site/upgrades/YYYY-mm-dd.php`
+`app/local/site/upgrades/n+1.php` (la valeur de n+1 est à déterminer selon les explications fournies ici https://github.com/pa-de-solminihac/git-workflow#mises-%C3%A0-jour-de-la-base-de-donn%C3%A9es)
 
 ```php
 <?php
