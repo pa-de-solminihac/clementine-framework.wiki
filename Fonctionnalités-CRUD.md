@@ -18,7 +18,7 @@ Il s'adapte automatiquement lorsque la base de données évolue.
 - export des listings en fichier XLS (listings complets ou résultats de recherches)
 - flux RSS (bientôt ? dev à terminer...)
 
-*Bien entendu tout est fait pour que tous reste surchargeable.*
+*Bien entendu tout est fait pour que tout reste surchargeable.*
 
 **Types de champs**
 
