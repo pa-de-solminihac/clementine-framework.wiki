@@ -48,7 +48,7 @@ _Valeurs :_ `/path/to/writable/file.log`
 
 Utiliser `Clementine::dump()` pour faire un dump lisible d'une variable quelconque (cela utilise la fonction PHP [var_export](http://php.net/manual/fr/function.var-export.php)).
 
-## Logs et suivi
+## Logs et suivi des erreurs
 
 Utiliser `Clementine::log($object)` à la place de l'habituel `error_log()` vous permettra de logguer n'importe quel objet.
 
