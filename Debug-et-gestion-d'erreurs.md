@@ -60,9 +60,9 @@ tail -F /path/to/writable/file.log
 ```
 
 > Note : sur certaines configurations de terminal, les codes couleur ne sont pas interprétés correctement, on peut contourner le problème ainsi : 
-```bash
-tail -F /path/to/writable/file.log | sed -u "s/\\\n/\n/g" | sed -u "s/\\\x1b\[/\x1b\[/g"
-```
+> ```bash
+> tail -F /path/to/writable/file.log | sed -u "s/\\\n/\n/g" | sed -u "s/\\\x1b\[/\x1b\[/g"
+> ```
 
 Exemple d'utilisation avec les requêtes SQL
 
