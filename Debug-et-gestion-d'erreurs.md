@@ -50,11 +50,18 @@ Utiliser `Clementine::dump()` pour faire un dump lisible d'une variable quelconq
 
 ## Logs et suivi
 
-Utiliser `Clementine::log()` à la place de l'habituel `error_log()` pour logguer n'importe quel objet, avec éventuellement une sortie colorée.
+Utiliser `Clementine::log($object)` à la place de l'habituel `error_log()` vous permettra de logguer n'importe quel objet.
+
+> Pour une meilleure lisibilité du log, `Clementine::log()` peut prendre un deuxième paramètre `$color` : 'red', 'green', 'blue'... la liste des couleurs possbiles est configurée dans `Clementine::$config['clementine_shell_colors']`
 
 On peut suivre le fichier de log avec un traditionnel
 ```bash
 tail -F /path/to/writable/file.log
+```
+
+> Note : sur certaines configurations de terminal, les codes couleur ne sont pas interprétés correctement, on peut contourner le problème ainsi : 
+```bash
+tail -F /path/to/writable/file.log | sed -u "s/\\\n/\n/g" | sed -u "s/\\\x1b\[/\x1b\[/g"
 ```
 
 Exemple d'utilisation avec les requêtes SQL
