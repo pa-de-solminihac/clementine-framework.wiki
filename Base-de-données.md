@@ -70,3 +70,35 @@ On lance ensuite l'installeur, qui appliquera les fichiers de mise à jour dans 
 
 > Il est tout à fait envisageable d'ajouter dans ces scripts des modifications qui affecteraient autre chose que la base de données...
 
+## Utiliser plusieurs bases de données
+
+Il est possible d'utiliser plusieurs bases de données dans la même fonction. 
+
+Pour cela, il suffit d'utiliser l'adoption : 
+
+```ini
+[clementine_inherit]
+nouvelleDb = db
+```
+
+Puis créer le fichier model `app/local/site/model/siteNouvelledbModel.php` :  
+
+```php
+<?php
+
+class nouvelledbNouvelledbModel extends nouvelledbNouvelledbModel_Parent {}
+```
+
+Et enfin configurer les accès à la nouvelle db : 
+
+```ini
+[clementine_nouvelledb]
+host=...
+name=...
+user=...
+pass=...
+```
+
+On peut alors utiliser la nouvelle base de données : 
+
+`$this->getModel('nouvelledb')->query('...');`
