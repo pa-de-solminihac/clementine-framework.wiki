@@ -13,8 +13,9 @@ Il fournit aussi quelques fonctions utilitaires :
 ## Configuration
 ```ini
 [module_db]
-log_queries=0 ; log les requêtes avec la fonction error_log
-use_apc=1     ; utiliser le cache APC
+log_queries=0  ; mettre à 1 pour log toutes les requêtes SQL avec la fonction error_log
+use_apc=1      ; mettre à 1 pour utiliser le cache APC
+sql_no_cache=0 ; mettre à 1 pour forcer la désactivation du cache MySQL en préfixant automatiquement les requêtes par SQL_NO_CACHE
 ```
 
 ## Requêtes taggées et debug
