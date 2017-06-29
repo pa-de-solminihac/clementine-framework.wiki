@@ -82,9 +82,19 @@ class siteAnnonceModel extends siteAnnonceModel_Parent /* extends CrudModel */
 }
 ```
 
-C'est tout.
+* **Enfin, créer le contrôleur qui hérite des routes**
 
-Mais on peut aller beaucoup plus loin. 
+Créer un fichier `local/site/ctrl/siteAnnonceController.php` :
+
+```php
+class siteAnnonceController extends siteAnnonceController_Parent /* extends CrudController */
+{
+}
+```
+
+C'est tout : maintenant il suffit d'aller sur http://monsite.com/annonce
+
+Mais on peut aller beaucoup plus loin.
 
 **Affichage**
 
