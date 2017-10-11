@@ -35,7 +35,7 @@ phpunit index.php "https://monsite.com" --init-testdb
 
 Par défaut, les tests réutilisent la base de données de tests existante.
 
-Pour forcer la réinitialisation de la base de tests pour chaque test on peut utiliser l'option `--always-init-testdb` (voir [gérer la base de données](#gerer-la-base-de-donnees)).
+Pour forcer la réinitialisation de la base de tests pour chaque test on peut utiliser l'option `--always-init-testdb` (voir [gérer la base de données](#gérer-la-base-de-données)).
 
 
 ### Lancer une classe de tests spécifique
