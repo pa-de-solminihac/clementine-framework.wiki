@@ -7,6 +7,7 @@ Les tests automatisés sont exécutés avec [PHPUnit](https://phpunit.de/).
 ### Exécuter tous les tests automatisés
 
 ```bash
+# phpunit [--phpunit-options] index.php "http://www.site.com" ["id=1&query=string"] [--test-options]
 phpunit index.php "https://monsite.com"
 ```
 
@@ -40,6 +41,7 @@ Pour forcer la réinitialisation de la base de tests pour chaque test on peut ut
 
 ### Lancer une classe de tests spécifique
 ```bash
+# phpunit [--phpunit-options] tmp/tests/someTest.php "http://www.site.com" ["id=1&query=string"] [--test-options]
 phpunit tmp/tests/dbTest.php "https://monsite.com"
 ```
 
