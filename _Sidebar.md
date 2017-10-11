@@ -22,6 +22,8 @@
 
 [[Tâches CRON|Tâches CRON]]
 
+[[Tests automatisés|Tests automatisés]]
+
 ## Développement
 
 [[Outils de développement du framework|Développement du framework]]
