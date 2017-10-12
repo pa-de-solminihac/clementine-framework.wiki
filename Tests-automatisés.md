@@ -5,10 +5,8 @@ Les tests automatisés sont exécutés avec [PHPUnit](https://phpunit.de/).
 ## Usage 
 
 ```bash
-Run all tests:
-    phpunit [--phpunit-options] index.php "http://www.site.com" ["id=1&query=string"] [--test-options]
-Run one test:
-    phpunit [--phpunit-options] tmp/tests/someTest.php "http://www.site.com" ["id=1&query=string"] [--test-options]
+Run tests:
+    phpunit [--phpunit-options] index.php "http://www.site.com" "<all|[testname]>" ["id=1&query=string"] [--test-options]
 
 Test options:
     --init-testdata
@@ -22,13 +20,13 @@ Test options:
 
 ## Lancer les tests
 
-### Générer une base de données de tests
+### Générer une base de données de test
 
 Certains tests automatisés nécessitent l'utilisation d'une base de données.
 
-On peut faire générer automatiquement une base de données de tests (par copie de la base de données de production).
+On peut faire générer automatiquement une base de données de test (par copie de la base de données de production).
 
-Pour cela, renseigner les accès à la base de données de tests dans le fichier `app/local/site/etc/config.ini`
+Pour cela, renseigner les accès à la base de données de test dans le fichier `app/local/site/etc/config.ini`
 
 ```inifile
 [clementine_dbtests]
@@ -42,10 +40,10 @@ ignore=table_a_ignorer_1,table_a_ignorer_2
 On peut alors générer la base de données de test : 
 
 ```bash
-phpunit index.php "https://monsite.com" --init-testdata
+phpunit index.php "https://monsite.com" db --init-testdata
 ```
 
-Par défaut, les tests réutilisent la base de données de tests existante.
+Par défaut, les tests réutilisent la base de données de test existante.
 
 Pour forcer la réinitialisation de la base de tests pour chaque test on peut utiliser l'option `--always-init-testdata` (voir [gérer la base de données](#gérer-la-base-de-données)).
 
@@ -55,7 +53,7 @@ Pour forcer la réinitialisation de la base de tests pour chaque test on peut ut
 On peut lancer les tests automatisés sur un site avec la commande : 
 
 ```bash
-phpunit index.php "https://monsite.com"
+phpunit index.php "https://monsite.com" all
 ```
 
 L'exécution s'arrêtera au premier échec rencontré.
@@ -63,22 +61,31 @@ L'exécution s'arrêtera au premier échec rencontré.
 
 ### Lancer une classe de tests spécifique
 
-Après avoir initialisé les données de tests, on peut lancer une classe de tests en particulier : 
+On peut lancer une classe de tests en particulier.
+
+Pour lancer les tests du module ORM :  
 
 ```bash
-phpunit tmp/tests/dbTest.php "https://monsite.com"
+phpunit index.php "https://monsite.com" orm
 ```
 
+### Surcharger une classe de tests existante
 
 ## Écrire des tests
 
-### Écrire une classe de tests
+### Où se trouvent les tests
 
-#### Gérer la base de données
+Les classes de tests se trouvent dans le dossier `/test/` d'un module. 
+
+Ce sont des classes de test PHPUnit classiques, mais au lieu d'hériter de la classe `PHPUnit_Framework_TestCase` elles doivent hériter de la classe `ClementineTestCase`.
+
+Cela permet de disposer des fonctions d'initialisation de la base de données de test, et de rendre les tests surchargeables.
+
+### Gérer la base de données
 
 Tests nécessitant la base de données
 
-#### Fonctions spéciales
+### Fonctions spéciales
 
 setUpBeforeClass
 setUp
@@ -87,5 +94,3 @@ tearDown
 
 setUpTestDB
 
-
-### Surcharger une classe de tests existante
