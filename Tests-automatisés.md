@@ -11,9 +11,9 @@ Run tests:
 Test options:
     --init-testdata
         copy production db to test db
-                    Database tests require [clementine_dbtests] database to be up and running
-                    Using --init-testdata will create [clementine_dbtests] with data from [clementine_db]
-                    Without --init-testdata, tests will use existing [clementine_dbtests] database anyway
+            Database tests require [clementine_dbtests] database to be up and running
+            Using --init-testdata will create [clementine_dbtests] with data from [clementine_db]
+            Without --init-testdata, tests will use existing [clementine_dbtests] database anyway
     --always-init-testdata
         Recreate [clementine_dbtests] everytime setUpTestDB is run (eg. in phpunit's setUpBeforeClass or setUp functions)
 ```
