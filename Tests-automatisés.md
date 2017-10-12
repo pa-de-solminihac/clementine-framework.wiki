@@ -73,24 +73,36 @@ phpunit index.php "https://monsite.com" orm
 
 ## Écrire des tests
 
-### Où se trouvent les tests
+### Où se trouvent les classes de tests
 
 Les classes de tests se trouvent dans le dossier `/test/` d'un module. 
 
-Ce sont des classes de test PHPUnit classiques, mais au lieu d'hériter de la classe `PHPUnit_Framework_TestCase` elles doivent hériter de la classe `ClementineTestCase`.
+Ce sont des classes de test PHPUnit classiques, mais au lieu d'hériter directement de la classe `PHPUnit_Framework_TestCase` elles doivent hériter de leur classe `_Parent` virtuelle comme d'habitude avec Clementine.
 
 Cela permet de disposer des fonctions d'initialisation de la base de données de test, et de rendre les tests surchargeables.
 
+Par exemple, les tests du module ORM sont définis dans `app/share/orm/test/ormOrmTest.php` : 
+```
+class ormOrmTest extends ormOrmTest_Parent
+{
+   (...)
+}
+```
+
 ### Gérer la base de données
 
-Tests nécessitant la base de données
+Pour les tests nécessitant d'utiliser la base de données, il faut dire à Clementine d'utiliser la base de données de test à la place de la base de données habituelle.
 
-### Fonctions spéciales
+On utilise pour cela la fonction `setUpTestDB()`, qu'on appelle dans la fonction PHPUnit `setUpBeforeClass` : 
+```
+class fooFooTest extends fooFooTest_Parent
+{
+    public static function setUpBeforeClass()
+    {
+        static::setUpTestDB();
+        return parent::setUpBeforeClass();
+    }
+}
+```
 
-setUpBeforeClass
-setUp
-tearDownAfterClass
-tearDown
-
-setUpTestDB
-
+Si on souhaite réinitialiser la base de données de test pour chaque test, on utilisera la fonction PHPUnit `setUp` à la place de `setUpBeforeClass`, et on prendra soin d'utiliser le paramètre `--always-init-testdata` lors de l'appel des tests.
