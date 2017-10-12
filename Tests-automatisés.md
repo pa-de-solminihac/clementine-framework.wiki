@@ -69,8 +69,6 @@ Pour lancer les tests du module ORM :
 phpunit index.php "https://monsite.com" orm
 ```
 
-### Surcharger une classe de tests existante
-
 ## Écrire des tests
 
 ### Où se trouvent les classes de tests
@@ -86,6 +84,27 @@ Par exemple, les tests du module ORM sont définis dans `app/share/orm/test/ormO
 class ormOrmTest extends ormOrmTest_Parent
 {
    (...)
+}
+```
+
+### Surcharger une classe de tests existante
+
+Pour surcharger la classe de test `orm` il suffit de l'étendre, par exemple dans un fichier `app/local/site/test/siteOrmTest.php` : 
+```
+class siteOrmTest extends siteOrmTest_Parent
+{
+    (...)
+}
+```
+
+D'une manière générale, les tests sont hérités.
+
+Ainsi, on ne surchargera généralement pas directement la classe de test `orm`, mais on l'étendra dans un module qui en hérite. Par exemple, on peut définir des tests supplémentaires en créant `app/local/site/test/siteUsersTest.php` : 
+```
+class siteUsersTest extends siteUsersTest_Parent
+{
+    // users hérite de crud, qui hérite d'orm
+    // donc tous les tests d'orm seront appelés sur users si on crée ce fichier
 }
 ```
 
@@ -106,3 +125,4 @@ class fooFooTest extends fooFooTest_Parent
 ```
 
 Si on souhaite réinitialiser la base de données de test pour chaque test, on utilisera la fonction PHPUnit `setUp` à la place de `setUpBeforeClass`, et on prendra soin d'utiliser le paramètre `--always-init-testdata` lors de l'appel des tests.
+
