@@ -17,6 +17,9 @@ Tout module peut être surchargé par un autre module, selon le principe de l'h�
 
 Cela garantit que toute surcharge reste elle-même surchargeable.
 
+Une liste de modules partagés est disponible ici : https://github.com/pa-de-solminihac?tab=repositories&q=clementine-framework-module&type=&language=&sort=
+
+
 ## Initialisation et routage
 
 Par défaut, toutes les URL sont capturées par le framework grâce au fichier `/.htaccess`, qui va les analyser selon le schéma suivant : 
