@@ -9,14 +9,11 @@ Clementine est un [framework MVC](http://en.wikipedia.org/wiki/Model%E2%80%93vie
 * Pointez votre navigateur sur __my_directory__ et laissez vous guider par l'installeur :
 [http://localhost/__my_directory__/](http://localhost/my_directory/)
 
-Vous trouverez la liste des modules installables sur le [site officiel](http://clementine.quai13.com/).
-
-
 # Principes de base
 
 Clementine est un framework MVC PHP dont le code est organisé sous la forme de modules faiblement couplés.
 
-Tout module peut être surchargé par un autre module, selon le principe de l'héritage de la programmation orientée objet. L'ordre dans lequel les modules héritent les uns des autres n'est défini strictement par les modules, c'est le framework qui le décide.
+Tout module peut être surchargé par un autre module, selon le principe de l'héritage de la programmation orientée objet. L'ordre dans lequel les modules héritent les uns des autres n'est pas défini strictement par les modules, c'est le framework qui le décide.
 
 Cela garantit que toute surcharge reste elle-même surchargeable.
 
