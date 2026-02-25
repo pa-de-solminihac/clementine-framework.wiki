@@ -1,6 +1,6 @@
 # Tests automatisés
 
-Les tests automatisés sont exécutés avec [PHPUnit](https://phpunit.de/).
+Les tests automatisés sont exécutés avec [PHPUnit](https://phpunit.de/), en version 9. Les versions ultérieures ne sont pas encore supportées.
 
 ## Usage 
 
